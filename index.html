@@ -1389,8 +1389,8 @@ async function qianfanSearchOnce(query,recency){
     const arrs=Object.values(refs).filter(v=>Array.isArray(v));
     list=arrs.find(v=>v.length)||[];
   }
-  /* 取前 10 条；每条按「序号. 标题 — 摘要(截取120字)（来源：域名）」拼接成文本块 */
-  list=list.filter(r=>r&&typeof r==='object').slice(0,10);
+  /* 不在此处截断，交由调用方按目标条数合并去重 */
+  list=list.filter(r=>r&&typeof r==='object');
   return {list:list,data:data,refs:refs};
 }
 /* 空结果时把 references 的真实结构说清楚，否则只看到顶层字段名无法定位 */
@@ -1406,41 +1406,54 @@ async function searchWeb(){
   const port=currentPort||'';
   const full=webSearchQuery();
   /* 口岸客流属长尾词，「预测」这类词检索价值低，叠加 recency 过滤后极易返回空。
-     实测：完整关键词 + 近一月 → 空；去掉「预测」的短关键词即可命中。
-     故第 1 轮直接用短关键词并保留近一月（时效性对预测更有用），
-     失败再依次放宽时间限制、回退完整关键词。 */
+     实测：完整关键词 + 近一月 → 空；去掉「预测」的短关键词即可命中，
+     但近一月下百度通常只给 3 条左右，凑不满 TARGET。
+     故改为「按需补轮次」：每轮结果去重合并，数量够了就停，不够再放宽条件补一轮，
+     既保证条数又不浪费千帆额度（每月仅 1500 次）。 */
+  const TARGET=10;
   const short=['香港',port,'口岸','入境客流'].filter(Boolean).join(' ');
   const tries=[{q:short,r:'month',tag:'短关键词+近一月'},{q:short,r:'',tag:'短关键词+不限时间'},{q:full,r:'',tag:'完整关键词+不限时间'}];
-  const diags=[];
-  for(let i=0;i<tries.length;i++){
+  const diags=[],seen=new Set(),merged=[];
+  let used=0;
+  for(let i=0;i<tries.length&&merged.length<TARGET;i++){
     const t=tries[i];
     const r=await qianfanSearchOnce(t.q,t.r);
-    if(r.list.length){
-      const time=new Date().toLocaleString('zh-CN',{hour12:false});
-      /* 每条截取摘要前 SNIPPET_LEN 字（超出补省略号），再按「序号. 标题 — 摘要（来源：域名）」拼接 */
-      const SNIPPET_LEN=120;
-      const lines=r.list.map((x,i)=>{
-        const title=x.title||x.name||x.web_anchor||x.website||'';
-        const raw=String(x.snippet||x.content||x.summary||x.abstract||x.description||x.text||'').replace(/\s+/g,' ').trim();
-        const snippet=raw.length>SNIPPET_LEN?raw.slice(0,SNIPPET_LEN)+'…':raw;
-        const url=x.url||x.link||'';
-        const src=url?`（来源：${String(url).replace(/^https?:\/\//,'').split('/')[0]}）`:'';
-        return `${i+1}. ${title} — ${snippet}${src}`;
-      }).filter(s=>s.replace(/^\d+\.\s*—\s*/,'').trim());
-      const box=$('eventInput');
-      box.value=(box.value.trim()?box.value.trim()+'\n':'')+`【联网检索 · ${time} · 百度千帆AI搜索】\n`+lines.join('\n');
-      box.dispatchEvent(new Event('input',{bubbles:true}));
-      return {n:r.list.length,try:i+1,tag:t.tag};
+    used=i+1;
+    if(!r.list.length){diags.push('第'+(i+1)+'轮「'+t.q+'」'+(t.r?('+'+t.r):'不限时间')+' → '+refsDiag(r.refs,r.data));continue}
+    for(const x of r.list){
+      if(merged.length>=TARGET)break;
+      /* 同一新闻在不同查询下会重复出现，按 url（无 url 时按标题）去重 */
+      const key=String(x.url||x.link||x.title||x.name||'').trim();
+      if(!key||seen.has(key))continue;
+      seen.add(key);merged.push(x);
     }
-    diags.push('第'+(i+1)+'轮「'+t.q+'」'+(t.r?('+'+t.r):'不限时间')+' → '+refsDiag(r.refs,r.data));
+    if(merged.length<TARGET&&i<tries.length-1)diags.push('第'+(i+1)+'轮仅得 '+merged.length+' 条，继续放宽补轮');
   }
-  throw new Error('empty_results:'+diags.join(' ‖ '));
+  if(!merged.length)throw new Error('empty_results:'+diags.join(' ‖ '));
+  const time=new Date().toLocaleString('zh-CN',{hour12:false});
+  /* 每条截取摘要前 SNIPPET_LEN 字（超出补省略号），再按「序号. 标题 — 摘要（来源：域名）」拼接 */
+  const SNIPPET_LEN=120;
+  const lines=merged.map((x,i)=>{
+    const title=x.title||x.name||x.web_anchor||x.website||'';
+    const raw=String(x.snippet||x.content||x.summary||x.abstract||x.description||x.text||'').replace(/\s+/g,' ').trim();
+    const snippet=raw.length>SNIPPET_LEN?raw.slice(0,SNIPPET_LEN)+'…':raw;
+    const url=x.url||x.link||'';
+    const src=url?`（来源：${String(url).replace(/^https?:\/\//,'').split('/')[0]}）`:'';
+    return `${i+1}. ${title} — ${snippet}${src}`;
+  }).filter(s=>s.replace(/^\d+\.\s*—\s*/,'').trim());
+  const box=$('eventInput');
+  box.value=(box.value.trim()?box.value.trim()+'\n':'')+`【联网检索 · ${time} · 百度千帆AI搜索】\n`+lines.join('\n');
+  box.dispatchEvent(new Event('input',{bubbles:true}));
+  return {n:lines.length,try:used,tag:tries[used-1].tag,notes:diags};
 }
 async function searchWebSafe(silent){
-  try{const r=await searchWeb();const n=r.n;const via=r.try>1?`（第${r.try}轮·${r.tag}）`:'';
+  try{const r=await searchWeb();const n=r.n;
+    /* 用了多轮补齐时，把每轮情况一并写进提示，便于判断条数为何不足 */
+    const via=r.try>1?`（补齐至第${r.try}轮·${r.tag}）`:'';
+    const note=(r.notes&&r.notes.length)?`｜${r.notes.join('；')}`:'';
     /* 成功也要更新按钮下方的提示行：原先只弹 toast，导致检索成功后
        该行仍写着「需先配置 API Key」，误导用户以为没配置好。 */
-    updateWebSearchHint(`已检索 ${n} 条实时信息并填入事件框${via}`);
+    updateWebSearchHint(`已检索 ${n} 条实时信息并填入事件框${via}${note}`);
     if(!silent)toast(`已检索 ${n} 条实时信息并填入事件框${via}`);
     return true}
   catch(e){
