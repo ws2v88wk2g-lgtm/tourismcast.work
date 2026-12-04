@@ -53,6 +53,50 @@ a.btn{display:inline-block;text-decoration:none;line-height:1.25}
 .import-status{margin-top:14px;padding:10px 12px;border-radius:9px;background:var(--primary-soft);color:var(--primary);font-size:12px;line-height:1.8}
 @media(max-width:1100px){.import-grid{grid-template-columns:1fr}}
 @media(max-width:640px){.home-intro-actions{gap:16px}}
+/* ===== 实验运行结果面板 ===== */
+.run-result-card{margin-bottom:16px}
+.run-panel{display:grid;gap:14px}
+.run-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.run-meta>div{background:var(--surface2);border-radius:10px;padding:10px 12px}
+.run-meta span{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
+.run-meta b{font-size:13px;font-weight:600;word-break:break-all}
+.run-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.run-kpi>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.run-kpi span{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
+.run-kpi b{font-size:17px;font-weight:700}
+.run-roles{display:grid;gap:8px}
+.run-role{display:grid;grid-template-columns:auto auto 1fr;gap:8px;align-items:baseline;padding:9px 11px;background:var(--surface2);border-radius:10px}
+.rr-name{font-size:12px;font-weight:600}
+.rr-adj{font-size:12px;font-weight:700}
+.rr-adj.up,.rr-up{color:#0f9d58}
+.rr-adj.down,.rr-down{color:#d64545}
+.rr-model{font-size:10px;color:var(--muted)}
+.rr-reason{grid-column:1/-1;font-size:12px;color:var(--muted);line-height:1.7}
+.rr-src{font-size:11px!important}
+.rr-cal{color:var(--primary)}
+.run-daily-wrap{margin-top:2px}
+.run-sub{font-size:12px;font-weight:600;margin-bottom:8px}
+.run-daily{width:100%;border-collapse:collapse;font-size:11px}
+.run-daily th,.run-daily td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.run-daily th:first-child,.run-daily td:first-child{text-align:left;color:var(--muted)}
+.run-daily thead th{font-weight:600;color:var(--muted)}
+.data-table{width:100%;border-collapse:collapse;font-size:12px}
+.data-table th,.data-table td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.data-table thead th{font-weight:600;color:var(--muted);font-size:11px}
+/* ===== 六模型基线对比 ===== */
+.mc-bar-row{display:grid;grid-template-columns:132px 1fr 74px;gap:10px;align-items:center;margin-bottom:9px}
+.mc-bar-label{font-size:12px;font-weight:600;text-align:right;white-space:nowrap}
+.mc-bar-track{background:var(--surface2);border-radius:6px;height:22px;overflow:hidden}
+.mc-bar-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#2457d6,#6d5ce8);transition:width .35s ease}
+.mc-bar-fill.best{background:linear-gradient(90deg,#0f9d8b,#12b39a)}
+.mc-bar-value{font-size:12px;font-variant-numeric:tabular-nums;font-weight:700}
+.mc-bar-value.best{color:var(--teal)}
+.mc-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:12px}
+.mc-legend i{width:14px;height:9px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:middle}
+.mc-legend i.best{background:linear-gradient(90deg,#0f9d8b,#12b39a)}
+.mc-legend i.other{background:linear-gradient(90deg,#2457d6,#6d5ce8)}
+.mc-sub{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.7}
+@media(max-width:640px){.mc-bar-row{grid-template-columns:96px 1fr 60px;gap:7px}.mc-bar-label{font-size:11px}}
 </style>
 </head>
 <body data-page-node-id="qcPBa67OKSVwaQllgvVpTw">
@@ -112,7 +156,7 @@ a.btn{display:inline-block;text-decoration:none;line-height:1.25}
           <div data-page-node-id="HOVCNUfI6F97zCGnVlmRXb" class="task-bottom"><div data-page-node-id="f1GxusJriMHZEQHMgTyiRr" class="mode-tabs" id="modeTabs"><button data-page-node-id="GWezpYfV9pjPBmwXaaawLE" class="mode-tab active" data-mode="chain">链式决策</button><button data-page-node-id="E4nfg9dpQQlPRpa5cOQycT" class="mode-tab" data-mode="parallel">平行决策</button><button data-page-node-id="BUR8AFWoPy9qcmfqlAyscY" class="mode-tab" data-mode="hybrid">混合协作</button><button data-page-node-id="wRUpGl5S915fZNAJjRIURb" class="mode-tab" data-mode="human">人机混合</button></div><button data-page-node-id="SZzBYXr666tsjS5MBUUMVn" class="btn" id="runBtn">启动协作分析</button></div>
         </div></div>
         <div data-page-node-id="oXfKSnoFX4mxEtv0lUwqqS" class="kpis">
-          <div data-page-node-id="5YgJkWCaR28TbbZv8iehUT" class="card kpi"><div data-page-node-id="BMeC4CAiJratE2QoZJc2Jf" class="kpi-label">融合基线 · 7日预测合计</div><div data-page-node-id="bt3ywPuERUt4lmBYTdUueL" class="kpi-value" id="kpiBaseline">—</div><div data-page-node-id="A94EdC2DkFKwfat5E7MS8w" class="kpi-note" id="kpiBaselineNote">Holt-Winters + Ridge 等权融合</div></div>
+          <div data-page-node-id="5YgJkWCaR28TbbZv8iehUT" class="card kpi"><div data-page-node-id="BMeC4CAiJratE2QoZJc2Jf" class="kpi-label">融合基线 · 7日预测合计</div><div data-page-node-id="bt3ywPuERUt4lmBYTdUueL" class="kpi-value" id="kpiBaseline">—</div><div data-page-node-id="A94EdC2DkFKwfat5E7MS8w" class="kpi-note" id="kpiBaselineNote">六模型加权融合 · Naive/SARIMA/Prophet/XGBoost/RF/LSTM</div></div>
           <div data-page-node-id="cJmCC0nbvajt3k9D0dGBl3" class="card kpi"><div data-page-node-id="YeZO4xvjWSp5xmZjLVwQRR" class="kpi-label" id="kpiActualLabel">最新实际入境总计</div><div data-page-node-id="CluNAaGvvgRHE9bCdTKLuF" class="kpi-value" id="kpiActual">—</div><div data-page-node-id="Y5HUr9pMPEeDCGfOrQr5wh" class="kpi-note" id="kpiActualNote">2026-12-02 · 官网数据</div></div>
           <div data-page-node-id="EqlobvYZEC70vCgLCUYYCK" class="card kpi"><div data-page-node-id="bjpHzC5gpBQSW10pDDBaCS" class="kpi-label">基线回测 MAPE</div><div data-page-node-id="qszWWBdKLVE60lJ4tGKKzZ" class="kpi-value" id="kpiWape">—</div><div data-page-node-id="x1IAtqBTtqGo05qSxI7Szj" class="kpi-note" id="kpiWapeNote">47个滚动预测起点 · 越低越好</div></div>
           <div data-page-node-id="KPI-CALIBRATED-CARD" class="card kpi"><div data-page-node-id="KPI-CALIBRATED-LABEL" class="kpi-label">校准后 · 7日预测合计</div><div data-page-node-id="KPI-CALIBRATED-VALUE" class="kpi-value" id="kpiCalibrated">—</div><div data-page-node-id="KPI-CALIBRATED-NOTE" class="kpi-note" id="kpiCalibratedNote">基线经角色建议与人类校准后的结果</div></div>
@@ -128,14 +172,28 @@ a.btn{display:inline-block;text-decoration:none;line-height:1.25}
         <div data-page-node-id="zFVSsaKbHy22jcYzub8bsU" class="notice" id="dataSourceNote">数据来源：香港入境事务处「每日出入境人次统计数字」。口径为各管制站“入境 / 总计”，包含香港居民、内地访客和其他访客。官网注明临时数字仅供参考。</div>
         <div data-page-node-id="pV2ZfWs8ih6vXad5lMo6sc" class="grid-2">
           <div data-page-node-id="4KLG7ieVaM024nByjrW5a8" class="card"><div data-page-node-id="FR9rRQd6IUCnn1Ou3bb6An" class="card-head"><div data-page-node-id="nVQoDGk9R8VJ5y0dqmrmLE"><div data-page-node-id="Ki4u507r1l4U9wWqDqdc5e" class="card-title">最近14天真实数据</div><div data-page-node-id="9ans9hdMSUaYl2QdqdXeDH" class="card-sub" id="dataSubtitle">罗湖</div></div><button data-page-node-id="AVEEaJcjfeweBkA9um3DzU" class="btn secondary" onclick="switchSection('overview')">返回任务</button></div><div data-page-node-id="CbyizmvlWAT6lIbsSdYDy6" class="table-wrap"><table data-page-node-id="DCa54cm8ClkqZMhK3N0rMw"><thead data-page-node-id="MkENcMz58tb8fFM38rMF1f"><tr data-page-node-id="HBu6b4it3Y6FQZYndAmd5G"><th data-page-node-id="yBNvxoA7jrZ3mJBAosKDnA">日期</th><th data-page-node-id="BTAFfEoev0DS5iVXSrpQLF" class="num">入境总计</th><th data-page-node-id="wI8NHEEpLiVAiFtsd0GHl1" class="num">较前一日</th></tr></thead><tbody data-page-node-id="AKGpmddLKXGJzOlFmJfqZo" id="actualTable"></tbody></table></div></div>
-          <div data-page-node-id="ZdtzVdwa23xBgNQTGKwuXh" class="card"><div data-page-node-id="eODPSSAXtJ7sW5NDNlHKJD" class="card-head"><div data-page-node-id="0nphchZ0E04go9Lgmu6Dij"><div data-page-node-id="RHIYPWGVxh2qBwceZDgSbf" class="card-title">基线模型回测排名</div><div data-page-node-id="vn1hF8bDGwRz5D5zrmruW7" class="card-sub">未来7天 · 六口岸宏平均 MAPE</div></div></div><div data-page-node-id="dMq4Pb0kFthyI1VOQs1NCi" class="table-wrap"><table data-page-node-id="UlxgJpu9EBsH0NemeTEbQk"><thead data-page-node-id="o4cBUOmVLrDy32gdGcg6jI"><tr data-page-node-id="TFjVjaN5vG0iXnMTQJDpPy"><th data-page-node-id="Fup6Bwy1aSTZWhooVmeWVa">模型</th><th data-page-node-id="WcmbQiRG2nqxuWbdYpLBfe" class="num">MAPE</th><th data-page-node-id="BtwmRDszmtGwQAtAQIvTeZ">说明</th></tr></thead><tbody data-page-node-id="uLBnKOzbOgu742LPX5xCY9">
-            <tr data-page-node-id="I8LdufQw9xNEvcMSkXJO9W"><td data-page-node-id="Ur1DZgsezjA45lIFMV0OlO" class="good">Ensemble</td><td data-page-node-id="l8FsobeUhd1aBggGLuRqoR" class="num good">11.72%</td><td data-page-node-id="b8Ro2axYA7uH70dVSdioVx">Holt-Winters + Ridge</td></tr>
-            <tr data-page-node-id="PJUHwWGUgc70SdFW4Ek6ee"><td data-page-node-id="qftoUY7xS9DaoIMZ1Apsdp">Holt-Winters</td><td data-page-node-id="RvPCsHUgHTfgAqVxyWl6eX" class="num">12.33%</td><td data-page-node-id="vG7vyZrPHF17gmBFr10xQs">周季节 + 阻尼趋势</td></tr>
-            <tr data-page-node-id="8D8R75LlD1PqH2AWzNZcGF"><td data-page-node-id="oU8E6nH4OCgI4kwQT7EYXh">Ridge</td><td data-page-node-id="bV1YlqPjVsSMLl3iLqKdAa" class="num">12.64%</td><td data-page-node-id="cohKXHcnZwYFAPeY2PNYPY">日历 + 滞后特征</td></tr>
-            <tr data-page-node-id="YbciSo1RELpUnJ6KTpx2nW"><td data-page-node-id="35PWve6x6s37F7yvOBRvxo">WeekdayMean</td><td data-page-node-id="GutfIxV8PqUgQtNAZHBZrt" class="num">13.59%</td><td data-page-node-id="MiKfbGgr9kfo5acET6PiT9">近4周同星期均值</td></tr>
-            <tr data-page-node-id="pHeV4V7Hak7IHUgBzvLVTK"><td data-page-node-id="GqpIrLWsmro5vcDdQQK5Zr">SeasonalNaive</td><td data-page-node-id="K114pLVV734jdFqcBTeZir" class="num">14.83%</td><td data-page-node-id="e9nPj3RkiQ8OHsy8EaXaBp">上周同星期</td></tr>
-            <tr data-page-node-id="2TSmouR2SojKPaaCtBos4G"><td data-page-node-id="QacOqvM5HfUuumnltrbt15">Naive</td><td data-page-node-id="CKw9P0cAdhRNj0P9oR7SpE" class="num">16.28%</td><td data-page-node-id="lPAoBl84c6qbHwP9PrVtV5">沿用昨日值</td></tr>
+          <div data-page-node-id="ZdtzVdwa23xBgNQTGKwuXh" class="card"><div data-page-node-id="eODPSSAXtJ7sW5NDNlHKJD" class="card-head"><div data-page-node-id="0nphchZ0E04go9Lgmu6Dij"><div data-page-node-id="RHIYPWGVxh2qBwceZDgSbf" class="card-title">基线模型回测排名</div><div data-page-node-id="vn1hF8bDGwRz5D5zrmruW7" class="card-sub" id="baselineTableSub">未来7天 · 六口岸宏平均 MAPE</div></div></div><div data-page-node-id="dMq4Pb0kFthyI1VOQs1NCi" class="table-wrap"><table data-page-node-id="UlxgJpu9EBsH0NemeTEbQk"><thead data-page-node-id="o4cBUOmVLrDy32gdGcg6jI"><tr data-page-node-id="TFjVjaN5vG0iXnMTQJDpPy"><th data-page-node-id="Fup6Bwy1aSTZWhooVmeWVa">模型</th><th data-page-node-id="WcmbQiRG2nqxuWbdYpLBfe" class="num">宏平均 MAPE</th><th data-page-node-id="wapeHeadCell" class="num">宏平均 WAPE</th><th data-page-node-id="BtwmRDszmtGwQAtAQIvTeZ">说明</th></tr></thead><tbody data-page-node-id="uLBnKOzbOgu742LPX5xCY9" id="baselineModelTable">
           </tbody></table></div></div>
+        </div>
+        <div data-page-node-id="modelCompareCard" class="card">
+          <div data-page-node-id="modelCompareHead" class="card-head"><div data-page-node-id="modelCompareHeadWrap"><div data-page-node-id="modelCompareTitle" class="card-title">六模型 MAPE 对比</div><div data-page-node-id="modelCompareSub" class="card-sub" id="modelCompareSub">横轴为宏平均 MAPE（%），越短越好</div></div></div>
+          <div data-page-node-id="modelCompareBody" class="card-body"><div data-page-node-id="modelCompareChart" class="chart-wrap" id="modelCompareChart"></div></div>
+        </div>
+        <div data-page-node-id="portModelCard" class="card">
+          <div data-page-node-id="portModelHead" class="card-head"><div data-page-node-id="portModelHeadWrap"><div data-page-node-id="portModelTitle" class="card-title">分口岸各模型回测 MAPE</div><div data-page-node-id="portModelSub" class="card-sub" id="portModelSub">同一模型在不同口岸的表现差异</div></div></div>
+          <div data-page-node-id="portModelBody" class="card-body"><div data-page-node-id="portModelTable" class="table-wrap"><table id="portModelTableEl"><thead><tr id="portModelHeadRow"></tr></thead><tbody id="portModelBody"></tbody></table></div></div>
+        </div>
+        <div data-page-node-id="fusionWeightCard" class="card">
+          <div data-page-node-id="fusionWeightHead" class="card-head"><div data-page-node-id="fusionWeightHeadWrap"><div data-page-node-id="fusionWeightTitle" class="card-title">融合权重与数据覆盖</div><div data-page-node-id="fusionWeightSub" class="card-sub" id="fusionWeightSub">按各模型回测 MAPE 反比加权</div></div></div>
+          <div data-page-node-id="fusionWeightBody" class="card-body"><div data-page-node-id="fusionWeightTable" class="table-wrap"><table id="fusionWeightTableEl"><thead><tr id="fusionWeightHeadRow"></tr></thead><tbody id="fusionWeightBody"></tbody></table></div></div>
+        </div>
+        <div data-page-node-id="baselineDecisionCard" class="card">
+          <div data-page-node-id="baselineDecisionHead" class="card-head"><div data-page-node-id="baselineDecisionHeadWrap"><div data-page-node-id="baselineDecisionTitle" class="card-title">底座选型：候选策略与嵌套检验</div><div data-page-node-id="baselineDecisionSub" class="card-sub" id="baselineDecisionSub">为什么站点用这一套作为预测底座</div></div></div>
+          <div data-page-node-id="baselineDecisionBody" class="card-body"><div data-page-node-id="baselineDecisionTableWrap" class="table-wrap"><table id="baselineDecisionTableEl"><thead><tr id="baselineDecisionHeadRow"></tr></thead><tbody id="baselineDecisionBody"></tbody></table></div><ul id="baselineDecisionNote" style="margin:14px 0 0;padding-left:18px;color:#475569;line-height:1.9;font-size:12px"></ul></div>
+        </div>
+        <div data-page-node-id="metricNoteCard" class="card">
+          <div data-page-node-id="metricNoteHead" class="card-head"><div data-page-node-id="metricNoteHeadWrap"><div data-page-node-id="metricNoteTitle" class="card-title">评价口径说明</div><div data-page-node-id="metricNoteSub" class="card-sub">保证指标可复现、可辩护</div></div></div>
+          <div data-page-node-id="metricNoteBody" class="card-body" id="metricNoteBody"><ul id="metricNoteList" style="margin:0;padding-left:18px;color:#475569;line-height:1.9;font-size:12px"></ul></div>
         </div>
       </section>
 
@@ -241,9 +299,13 @@ a.btn{display:inline-block;text-decoration:none;line-height:1.25}
           </div>
           <div data-page-node-id="STD3iENDibiHoG8ozK77Ry" class="graph-legend"><span data-page-node-id="QOFLtZpUK5Omw75HtfSS8h"><i data-page-node-id="pLx8ujyekcaQCOgCQPAsnP" class="legend-start"></i>输入</span><span data-page-node-id="GuFCVGykK1JHmrOpwMzPwe"><i data-page-node-id="vUzI9Rc09Cr8dnTHmMVc5x" class="legend-ai"></i>AI 角色</span><span data-page-node-id="SAhpGyJBd0ooUMoprJoihR"><i data-page-node-id="lAVUlN8G5M1hoOoIBQofR3" class="legend-human"></i>人类环节</span><span data-page-node-id="YC5PSCPlv45Pjs2IZFBhnc"><i data-page-node-id="3wmdUAQbCqEILwH5ittL5p" class="legend-output"></i>输出</span></div>
         </div>
-        <div data-page-node-id="MthZTfCw5tDAW3n2gZ4kbC" class="grid-2 experiment-grid">
+                <div id="runResultCard" data-page-node-id="runResultCard" class="card run-result-card">
+          <div id="RunResultHead" data-page-node-id="RunResultHead" class="card-head"><div data-page-node-id="RunResultHeadWrap"><div id="RunResultTitle" data-page-node-id="RunResultTitle" class="card-title">本次运行结果</div><div id="RunResultSub" data-page-node-id="RunResultSub" class="card-sub">每次点击「启动协作分析」都会在这里实时刷新，并写入下方历史记录</div></div><span id="RunResultTag" data-page-node-id="RunResultTag" class="tag">实时</span></div>
+          <div id="RunResultBody" data-page-node-id="RunResultBody" class="card-body"><div id="runResultPanel" data-page-node-id="runResultPanel" class="run-panel"><div class="empty-state">尚无运行记录。点击上方「启动协作分析」后，本面板会显示本次实验的实时结果。</div></div></div>
+        </div>
+<div data-page-node-id="MthZTfCw5tDAW3n2gZ4kbC" class="grid-2 experiment-grid">
           <div data-page-node-id="otiiUGSitAnJ09nD2UkClF" class="card"><div data-page-node-id="QxYwzAW5YMo2TEUkU0O20T" class="card-head"><div data-page-node-id="pmDCsNQdl7ujiEqOeeBt0w"><div data-page-node-id="JNY7LHSzq5ZCsNveQ0teCz" class="card-title">实验组与观察指标</div><div data-page-node-id="sHIEbkNvoL7XnypqnvSZzp" class="card-sub">统一使用 MAPE 作为预测误差指标，越低越好</div></div></div><div data-page-node-id="PcQzX2uxClnYc3yRUEpTGh" class="table-wrap"><table data-page-node-id="qAp3wIaI4HpwVaZuXnLGaS"><thead data-page-node-id="sIUyqgN7tTIFtoS98MzPRU"><tr data-page-node-id="VYwE4ztCjW36z4lCc8Kpw4"><th data-page-node-id="zVDUVJy2buOEP48GRlw665">实验组</th><th data-page-node-id="M9BHkbIuvJNuQFH6hxr5jJ">协作流程</th><th data-page-node-id="kiV0u7eMqLyEUJIVsDSasy">人类参与</th><th data-page-node-id="61YtveRf4bRSBLxyr7Vu8B">主要观察指标</th></tr></thead><tbody data-page-node-id="gNQhu8aQAQPHZ0xWBB4ZpQ">
-            <tr data-page-node-id="5Aq8Fu0lHlJbQbSEhsdzLA"><td data-page-node-id="YOiJFpN6RCaT6FH8T160fy" class="good">统计基线</td><td data-page-node-id="q5iCMKvZOFKY1GQH8fxzDO">融合统计模型</td><td data-page-node-id="LyTWe1MX8TaXTE9dJT6iEz">无</td><td data-page-node-id="87gm8BOCYqoM5qoZHP1vXw">MAPE / MAE / RMSE</td></tr>
+            <tr data-page-node-id="5Aq8Fu0lHlJbQbSEhsdzLA"><td data-page-node-id="YOiJFpN6RCaT6FH8T160fy" class="good">统计基线</td><td data-page-node-id="q5iCMKvZOFKY1GQH8fxzDO" id="expBaselineFlow">六模型加权融合</td><td data-page-node-id="LyTWe1MX8TaXTE9dJT6iEz">无</td><td data-page-node-id="87gm8BOCYqoM5qoZHP1vXw">MAPE / WAPE / MAE / RMSE</td></tr>
             <tr data-page-node-id="gLkWV0KBHilord0xVXCmzq"><td data-page-node-id="NrijuAieGuGZsa1vLauiiO">单一 AI</td><td data-page-node-id="NLQh5Vx41RFgwH9NwTtK04">1个通用分析角色</td><td data-page-node-id="ycNH6b4IoSVukE1SKZK0KX">无</td><td data-page-node-id="YoDmN1kYWeG9qaSlfh7CFU">MAPE / 建议采纳率</td></tr>
             <tr data-page-node-id="oMfCybXV8F3aDv7075f3SB"><td data-page-node-id="vHsJLwE7R9IeUJBZpXoppN">无角色多 AI</td><td data-page-node-id="E0zrcb8BFaZATGrvT4PrRV">3个同设定模型</td><td data-page-node-id="8TGobiH4ASYFD7K9uPuHGk">无</td><td data-page-node-id="ZPrACFPw4d5BmHF8DOREmM">MAPE / 一致性</td></tr>
             <tr data-page-node-id="nCydWCJpBmBmXZU0xlnsIp"><td data-page-node-id="KNJvZe1LcT3EjxOxp1KCEV">链式决策</td><td data-page-node-id="Eu54w2SuZRakV353RGPy8R">趋势→事件→风险</td><td data-page-node-id="aKgniaSi7cGySHGPcFfzlQ">无</td><td data-page-node-id="LpYkSCKp0ZE1b08PMdsDAO">MAPE / 信息遗漏率</td></tr>
@@ -255,6 +317,11 @@ a.btn{display:inline-block;text-decoration:none;line-height:1.25}
             <div data-page-node-id="SF8IUjeRRl25avvx6FBlYH" class="field"><label data-page-node-id="LsPO8gshuYWaZlocfUmS8Y">当前实验方案</label><input data-page-node-id="BTrkeKrF56sRa8Dzyi2WqC" id="experimentName" value="链式决策实验方案"></div>
             <div data-page-node-id="czLwL8BYnE90HMq0zEdh4Q" class="field"><label data-page-node-id="xUX7iLz90AEV0h2l4osZP7">人类复核次数（人机混合指标）</label><input data-page-node-id="kY4qON3kG5g6k5A5PW6oim" id="humanReviewCount" type="number" min="0" value="0"><div data-page-node-id="QbcEqfHENfj61Bnk4ugn1K" class="card-sub">统计一次任务中人类查看、驳回或要求重分析的累计次数。</div></div>
             <div data-page-node-id="ersorx5aIWAKIfwAJYEd8y" class="variable-grid"><div data-page-node-id="eHIZV3pyXGwcYFiwqT19Xs"><b data-page-node-id="rH1EEuu1w7o8VgmhJEKxOT">自变量</b><p data-page-node-id="qes6uGXpXoQERDZ0wfHRts">协作模式、角色数量、人类介入时机、角色权重、人类复核次数。</p></div><div data-page-node-id="HQqq66T6ZXyadyfKTfFJN3"><b data-page-node-id="qZPqICQxk2WjA5PBNPFORa">因变量</b><p data-page-node-id="9ryuKANQWVaPNuyBPJubNK">MAPE、角色一致率、人类纠正率、信任与控制感评分。</p></div><div data-page-node-id="2Gh1rbFADAUEEyy2cCw6tS"><b data-page-node-id="VwGwdHo5drPO0TWKIeJ3yC">控制变量</b><p data-page-node-id="Vgui2CCotBH7TuUIMF5ds6">同一数据切片、预测起点、模型版本和评价口径。</p></div></div>
+        <div id="runHistoryCard" data-page-node-id="runHistoryCard" class="card">
+          <div id="RunHistoryHead" data-page-node-id="RunHistoryHead" class="card-head"><div data-page-node-id="RunHistoryHeadWrap"><div id="RunHistoryTitle" data-page-node-id="RunHistoryTitle" class="card-title">历史运行记录</div><div id="RunHistorySub" data-page-node-id="RunHistorySub" class="card-sub">每次运行的基线、校准结果与角色调整；换口径 / 换口岸 / 换起点后再运行可对比差异</div></div><span id="RunHistoryTag" data-page-node-id="RunHistoryTag" class="tag">最多 60 条</span></div>
+          <div id="RunHistoryBody" data-page-node-id="RunHistoryBody" class="card-body"><div id="runHistoryTable" data-page-node-id="runHistoryTable" class="table-wrap"><div class="empty-state">暂无历史运行记录。</div></div></div>
+        </div>
+
           </div></div>
         </div>
       </section>
@@ -347,7 +414,9 @@ a.btn{display:inline-block;text-decoration:none;line-height:1.25}
 <script data-page-node-id="sVqDsKxrSEFc2TTem2g9Of" src="data.js"></script>
 <script data-page-node-id="mBvzTHwH8q3VfXoy1ZzMHE" data-pnid-children="SCQ16nkhV0n6UQypVUevKU">
 const PORTS=['罗湖','落马洲支线','香港国际机场','深圳湾','港珠澳大桥','高铁西九龙'];
-const MAPE={'罗湖':8.77,'落马洲支线':9.76,'香港国际机场':9.06,'深圳湾':11.35,'港珠澳大桥':16.28,'高铁西九龙':15.11};
+/* 各口岸基线回测 MAPE：优先取六模型回测结果中的融合模型（Ensemble），
+   回退到单模型最优值；不再写死数字，改由 data.js 的 modelBacktest 驱动。 */
+const MAPE=(()=>{const mb=(window.TOURISM_DATA||{}).modelBacktest;const out={};if(mb&&mb.perPort){for(const p of PORTS){const info=mb.perPort[p];if(!info||!info.models)continue;/* 站点底座是 Prophet 锚定融合，优先显示它在该口岸的回测 MAPE */const e=(info.blend_mape!=null&&isFinite(info.blend_mape))?info.blend_mape:(info.models.Ensemble?info.models.Ensemble.mape:null);const best=Math.min(...Object.keys(info.models).map(k=>info.models[k].mape).filter(v=>typeof v==='number'&&isFinite(v)));out[p]=e!=null?e:(isFinite(best)?best:null)}}if(Object.keys(out).length)return out;return{'罗湖':8.77,'落马洲支线':9.76,'香港国际机场':9.06,'深圳湾':11.35,'港珠澳大桥':16.28,'高铁西九龙':15.11}})();
 const MODE_INFO={chain:{name:'链式决策',note:'逐层传递信息，形成统一建议',desc:'趋势分析师先读取基线，事件策略师接收趋势结论，风险审核员最后复核。'},parallel:{name:'平行决策',note:'三个角色独立判断，再汇总建议',desc:'三个角色基于同一份输入独立分析，系统汇总调整比例与分歧。'},hybrid:{name:'混合协作',note:'先平行分析，再链式交叉修正',desc:'第一轮独立判断，第二轮针对分歧点链式讨论，形成修正建议。'},human:{name:'人机混合',note:'人类可中途介入并记录决策理由',desc:'人类可调整角色建议与权重，在关键节点介入并保存最终决策。'}};
 let currentPort='罗湖',currentMode='chain',roleData={},customRoles=[],importedDataset=null;
 const ROLE_PRESETS={event:{name:'事件发现员',duty:'列出预测期内值得核验的外部事件假设，包括会展、节庆、航线、交通管制、政策和竞争目的地；不要声称事件已经发生，并说明影响方向、时效与核验来源。'},policy:{name:'交通政策观察员',duty:'分析交通管制、口岸通关时间、公共交通调整和区域政策可能带来的客流影响，区分已确认事实与待核验假设，并指出下行风险。'},weather:{name:'气象风险分析员',duty:'关注极端天气、台风、降雨和空气质量对旅游需求与口岸通行的潜在影响，重点分析下行风险和预测不确定性。'},competitor:{name:'区域竞争分析师',duty:'分析周边目的地、其他交通枢纽和替代口岸可能造成的客流分流或集聚，说明判断依据与不确定性。'}};
@@ -497,12 +566,15 @@ function initImport(){
   $('importClear').onclick=()=>{localStorage.removeItem('tourismcast_import_v1');importedDataset=null;currentPort='罗湖';refreshPortOptions();renderImportPreview();updateAll();toast('已恢复香港六口岸数据')};
 }
 function init(){
+  loadRunLog();renderRunPanel();renderRunHistory();
   loadImported();refreshPortOptions();initImport();syncOrigin(true);
   $('portSelect').onchange=e=>{const v=e.target.value;if(!v)return;currentPort=v;syncOrigin(true);updateAll()};
   document.querySelectorAll('.mode-tab').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
   document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>switchSection(b.dataset.section));
   document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>switchSection(b.dataset.goto));
   $('originInput').addEventListener('change',()=>{originTouched=true;updateAll()});
+  /* 日期输入框在修改过程中即刷新报告（change 只在失焦/确认时触发） */
+  $('originInput').addEventListener('input',()=>{originTouched=true;updateAll()});
   ['trendAdj','eventAdj','riskAdj','trendWeight','eventWeight','riskWeight'].forEach(id=>$(id).oninput=()=>{if(roleData&&roleData.trend){roleData.trend.humanOverride=true;roleData.trend.adj=+$('trendAdj').value;roleData.trend.adjustment=+$('trendAdj').value}if(roleData&&roleData.event){roleData.event.humanOverride=true;roleData.event.adj=+$('eventAdj').value;roleData.event.adjustment=+$('eventAdj').value}if(roleData&&roleData.risk){roleData.risk.humanOverride=true;roleData.risk.adj=+$('riskAdj').value;roleData.risk.adjustment=+$('riskAdj').value}updateCalibration()});
 let chatHistory=[];let chatBusy=false;
 const CHAT_MODEL='deepseek-v4.1-flash';
@@ -600,15 +672,18 @@ async function sendChat(preset){
   renderCustomRoles();renderFlow();renderFlowInstance();initGraphEditor();initMePage();updateAll();switchSection(new URLSearchParams(location.search).get('section')||'home');refreshModelOptions();
 }
 function updateCollabVisibility(id){const block=$('collaboration'),flow=$('flowCard'),roles=$('collabRoles');const showBlock=['overview','collaboration','roles'].includes(id);const showFlow=['overview','collaboration'].includes(id);block.style.display=showBlock?'block':'none';if(flow)flow.style.display=showFlow?'block':'none';if(roles)roles.style.display=showBlock?'grid':'none'}
-function switchSection(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.section===id));const names={home:['首页','AI 旅游需求预测与人机协同决策','真实数据、多角色推理与人类最终决策，在同一个产品中形成可解释的预测闭环。'],roles:['角色实验室','构建你的 AI 分析角色','使用统一 Prompt 模板，把研究视角转化为可复用的角色配置。'],overview:['任务总览','旅游需求人机协同决策工作台','以香港六口岸真实数据为底座，比较链式、平行、混合与人机混合协作模式。'],data:['数据与基线','数据与统计基线','所有预测必须建立在可核验、可复现的真实数据之上。'],collaboration:['预测工作台','旅游需求人机协同决策工作台','以香港六口岸真实数据为底座，比较链式、平行、混合与人机混合协作模式。'],calibration:['分歧与校准','人类校准与最终决策','人类不是最后点一下确认，而是可以调整建议、改变权重并记录理由。'],experiment:['实验管理','协作模式实验设计','同一任务、同一数据、同一指标，只改变协作方式。'],report:['报告中心','决策报告','把数据、角色建议和人类校准沉淀为可追溯的报告。'],me:['我的','账户与设置','管理 Token 充值、自定义 API、历史报告与联系方式。']};if($('crumbTitle'))$('crumbTitle').textContent=names[id][0];$('pageTitle').textContent=names[id][1];$('pageDesc').textContent=names[id][2];if(id==='report')updateReport();if(importedDataset&&['overview','collaboration'].includes(id))$('pageDesc').textContent=`当前数据源：用户导入「${importedDataset.name}」，共 ${importedDataset.rows.length} 条记录；同一套多角色协作与人类校准流程适用于任意时间序列。`;updateCollabVisibility(id)}
+function switchSection(id){
+  if(id==='experiment'){loadRunLog();renderRunPanel();renderRunHistory();}document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.section===id));const names={home:['首页','AI 旅游需求预测与人机协同决策','真实数据、多角色推理与人类最终决策，在同一个产品中形成可解释的预测闭环。'],roles:['角色实验室','构建你的 AI 分析角色','使用统一 Prompt 模板，把研究视角转化为可复用的角色配置。'],overview:['任务总览','旅游需求人机协同决策工作台','以香港六口岸真实数据为底座，比较链式、平行、混合与人机混合协作模式。'],data:['数据与基线','数据与统计基线','所有预测必须建立在可核验、可复现的真实数据之上。'],collaboration:['预测工作台','旅游需求人机协同决策工作台','以香港六口岸真实数据为底座，比较链式、平行、混合与人机混合协作模式。'],calibration:['分歧与校准','人类校准与最终决策','人类不是最后点一下确认，而是可以调整建议、改变权重并记录理由。'],experiment:['实验管理','协作模式实验设计','同一任务、同一数据、同一指标，只改变协作方式。'],report:['报告中心','决策报告','把数据、角色建议和人类校准沉淀为可追溯的报告。'],me:['我的','账户与设置','管理 Token 充值、自定义 API、历史报告与联系方式。']};if($('crumbTitle'))$('crumbTitle').textContent=names[id][0];$('pageTitle').textContent=names[id][1];$('pageDesc').textContent=names[id][2];if(id==='report')updateReport();if(id==='data')renderBaselineSection();if(importedDataset&&['overview','collaboration'].includes(id))$('pageDesc').textContent=`当前数据源：用户导入「${importedDataset.name}」，共 ${importedDataset.rows.length} 条记录；同一套多角色协作与人类校准流程适用于任意时间序列。`;updateCollabVisibility(id)}
 function setMode(mode){currentMode=mode;document.querySelectorAll('.mode-tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));if($('kpiMode')){$('kpiMode').textContent=MODE_INFO[mode].name;$('kpiModeNote').textContent=MODE_INFO[mode].note;$('flowSubtitle').textContent=MODE_INFO[mode].desc}if(typeof loadGraphTemplate==='function'&&$('graphTemplate'))loadGraphTemplate(mode);renderFlow();renderFlowInstance()}
 function latest(port){if(port==='__imported__'&&importedDataset)return {predictions:{Ensemble:importedForecast()}};const fc=window.TOURISM_DATA.latestForecast[port]||window.TOURISM_DATA.latestBacktest[port];/* 非法/未选口岸时回退到罗湖，避免 latest() 返回 undefined 导致整页崩溃 */if(!fc)return window.TOURISM_DATA.latestForecast['罗湖']||window.TOURISM_DATA.latestBacktest['罗湖'];return fc}
 function mapeFor(port){return port==='__imported__'&&importedDataset?importedMape():MAPE[port]}
-function baselineTotal(port){const p=latest(port).predictions.Ensemble;return p.reduce((s,x)=>s+x.value,0)}
+/* 站点使用的基线序列：择优基线（该口岸回测最优策略），回退到六模型融合 */
+function baselineSeries(port){const pr=latest(port).predictions||{};return pr.Baseline||pr.Ensemble||[]}
+function baselineTotal(port){const p=baselineSeries(port);return p.reduce((s,x)=>s+x.value,0)}
 /* 校准后预测：把三角色（+自定义角色）加权后的 adjustment 逐日作用到基线上。
    若角色返回了 daily[]（7 天逐日调整），则逐日使用 daily，否则按整体 adjustment 均摊。 */
 function calibratedSeries(port){
-  const base=latest(port).predictions.Ensemble;
+  const base=baselineSeries(port);
   if(!base||!base.length)return[];
   const weights=[];const vals=[];const dailies=[];
   const push=(adj,weight,daily)=>{weights.push(weight);vals.push(adj);dailies.push(daily)};
@@ -643,9 +718,155 @@ function calibratedSeries(port){
   return out;
 }
 function calibratedTotal(port){return calibratedSeries(port).reduce((s,x)=>s+x.value,0)}
-function updateAll(){const port=currentPort;const actual=seriesFor(port);if(!actual||!actual.length)return;if($('heroBaseline'))$('heroBaseline').textContent=fmt(baselineTotal(port));$('kpiBaseline').textContent=fmt(baselineTotal(port));if($('kpiCalibrated'))$('kpiCalibrated').textContent=fmt(calibratedTotal(port));$('kpiActual').textContent=fmt(actual[actual.length-1].value);$('kpiWape').textContent=mapeFor(port).toFixed(2)+'%';$('dataSubtitle').textContent=port==='__imported__'?importedDataset.name+'（用户导入）':port;const note=$('dataSourceNote');if(note)note.textContent=port==='__imported__'?`数据来源：用户导入「${importedDataset.name}」，共 ${importedDataset.rows.length} 条记录，时间范围 ${importedDataset.rows[0].date} 至 ${importedDataset.rows[importedDataset.rows.length-1].date}。基线为本地同星期历史均值，回测 MAPE ${importedMape().toFixed(2)}%。`:'数据来源：香港入境事务处「每日出入境人次统计数字」。口径为各管制站“入境 / 总计”，包含香港居民、内地访客和其他访客。官网注明临时数字仅供参考。';const imp=port==='__imported__'&&importedDataset;const set=(id,text)=>{const el=$(id);if(el)el.textContent=text};set('kpiBaselineNote',imp?'本地同星期历史均值 · 7日预测':'Holt-Winters + Ridge 等权融合');set('kpiActualLabel',imp?'最新实际值':'最新实际入境总计');set('kpiActualNote',imp?`用户导入 · ${importedDataset.rows[importedDataset.rows.length-1].date}`:'2026-12-02 · 官网数据');set('kpiWapeNote',imp?'导入数据回测 · 越低越好':'47个滚动预测起点 · 越低越好');set('chartSubtitle',imp?`${importedDataset.name} · 橙色虚线为末日起未来7日季节性基线预测，绿色实线为校准后预测`:`真实日度数据 · 橙色虚线为${(window.TOURISM_DATA.latestForecast[currentPort]||{}).origin||'2026-12-03'}起未来7日融合基线预测，绿色实线为校准后预测`);set('heroNote',imp?`当前数据源：用户导入「${importedDataset.name}」· ${importedDataset.rows.length} 条记录 · 橙色虚线为未来7日季节性基线`:'数据截至 2026-12-02 · 预测覆盖 2026-12-03 起未来 7 天 · 动态读取 WorkBuddy 全部可用模型');renderChart();renderActualTable();renderRoleSummary();updateRoleOutputs();updateCalibration();updateReport()}
-function renderChart(){const port=currentPort;const actual=seriesFor(port).slice(-60);const pred=latest(port).predictions.Ensemble;const cal=calibratedSeries(port);const all=actual.map(x=>x.date).concat(pred.map(x=>x.date));const uniq=[...new Set(all)];const max=Math.max(...actual.map(x=>x.value),...pred.map(x=>x.value),...cal.map(x=>x.value))*1.12;const W=760,H=300,L=58,R=18,T=18,B=42;const x=i=>L+i*(W-L-R)/(uniq.length-1);const y=v=>H-B-v/max*(H-T-B);let svg=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);svg+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#e5e7eb"/><text x="${L-8}" y="${yy+4}" text-anchor="end" fill="#94a3b8" font-size="10">${Math.round(v/1000)}k</text>`}const pts=actual.map((d,i)=>[x(uniq.indexOf(d.date)),y(d.value)]);svg+=`<polyline fill="none" stroke="#2457d6" stroke-width="2.5" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;const ppts=pred.map(d=>[x(uniq.indexOf(d.date)),y(d.value)]);svg+=`<polyline fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 5" points="${ppts.map(p=>p.join(',')).join(' ')}"/>`;ppts.forEach(p=>svg+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#d97706"/>`);const cpts=cal.map(d=>[x(uniq.indexOf(d.date)),y(d.value)]);if(cpts.length)svg+=`<polyline fill="none" stroke="#0f9d8b" stroke-width="2.5" points="${cpts.map(p=>p.join(',')).join(' ')}"/>`;cpts.forEach(p=>svg+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#0f9d8b" stroke="#fff" stroke-width="1.5"/>`);[0,Math.floor(uniq.length/3),Math.floor(uniq.length*2/3),uniq.length-1].forEach(i=>svg+=`<text x="${x(i)}" y="${H-16}" text-anchor="middle" fill="#94a3b8" font-size="10">${uniq[i].slice(5)}</text>`);svg+='</svg>';$('chart').innerHTML=svg}
+function updateAll(){const port=currentPort;const actual=seriesFor(port);if(!actual||!actual.length)return;if($('heroBaseline'))$('heroBaseline').textContent=fmt(baselineTotal(port));$('kpiBaseline').textContent=fmt(baselineTotal(port));if($('kpiCalibrated'))$('kpiCalibrated').textContent=fmt(calibratedTotal(port));$('kpiActual').textContent=fmt(actual[actual.length-1].value);$('kpiWape').textContent=mapeFor(port).toFixed(2)+'%';$('dataSubtitle').textContent=port==='__imported__'?importedDataset.name+'（用户导入）':port;const note=$('dataSourceNote');if(note)note.textContent=port==='__imported__'?`数据来源：用户导入「${importedDataset.name}」，共 ${importedDataset.rows.length} 条记录，时间范围 ${importedDataset.rows[0].date} 至 ${importedDataset.rows[importedDataset.rows.length-1].date}。基线为本地同星期历史均值，回测 MAPE ${importedMape().toFixed(2)}%。`:'数据来源：香港入境事务处「每日出入境人次统计数字」。口径为各管制站“入境 / 总计”，包含香港居民、内地访客和其他访客。官网注明临时数字仅供参考。基线模型在 2021-01-01 起的完整序列上训练（按口岸运营起点截断）。';const imp=port==='__imported__'&&importedDataset;const set=(id,text)=>{const el=$(id);if(el)el.textContent=text};set('kpiBaselineNote',imp?'本地同星期历史均值 · 7日预测':((baselineStrategyLabel(port)||'Prophet 锚定融合')+' · '+(baselineComposition(port)?`${baselineComposition(port).weightProphet}%Prophet + ${baselineComposition(port).weightEnsemble}%融合`:'六模型加权融合')));set('kpiActualLabel',imp?'最新实际值':'最新实际入境总计');set('kpiActualNote',imp?`用户导入 · ${importedDataset.rows[importedDataset.rows.length-1].date}`:'2026-12-02 · 官网数据');set('kpiWapeNote',imp?'导入数据回测 · 越低越好':((modelBacktestInfo()&&modelBacktestInfo().nOrigins)||47)+'个滚动预测起点 · 越低越好');set('chartSubtitle',imp?`${importedDataset.name} · 橙色虚线为末日起未来7日季节性基线预测，绿色实线为校准后预测`:`真实日度数据 · 橙色虚线为${(window.TOURISM_DATA.latestForecast[currentPort]||{}).origin||'2026-12-03'}起未来7日融合基线预测，绿色实线为校准后预测`);set('heroNote',imp?`当前数据源：用户导入「${importedDataset.name}」· ${importedDataset.rows.length} 条记录 · 橙色虚线为未来7日季节性基线`:'数据截至 2026-12-02 · 预测覆盖 2026-12-03 起未来 7 天 · 动态读取 WorkBuddy 全部可用模型');renderChart();renderActualTable();renderBaselineSection();renderRoleSummary();updateRoleOutputs();updateCalibration();updateReport()}
+function renderChart(){const port=currentPort;const actual=seriesFor(port).slice(-60);const pred=baselineSeries(port);const cal=calibratedSeries(port);const all=actual.map(x=>x.date).concat(pred.map(x=>x.date));const uniq=[...new Set(all)];const max=Math.max(...actual.map(x=>x.value),...pred.map(x=>x.value),...cal.map(x=>x.value))*1.12;const W=760,H=300,L=58,R=18,T=18,B=42;const x=i=>L+i*(W-L-R)/(uniq.length-1);const y=v=>H-B-v/max*(H-T-B);let svg=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);svg+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#e5e7eb"/><text x="${L-8}" y="${yy+4}" text-anchor="end" fill="#94a3b8" font-size="10">${Math.round(v/1000)}k</text>`}const pts=actual.map((d,i)=>[x(uniq.indexOf(d.date)),y(d.value)]);svg+=`<polyline fill="none" stroke="#2457d6" stroke-width="2.5" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;const ppts=pred.map(d=>[x(uniq.indexOf(d.date)),y(d.value)]);svg+=`<polyline fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 5" points="${ppts.map(p=>p.join(',')).join(' ')}"/>`;ppts.forEach(p=>svg+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#d97706"/>`);const cpts=cal.map(d=>[x(uniq.indexOf(d.date)),y(d.value)]);if(cpts.length)svg+=`<polyline fill="none" stroke="#0f9d8b" stroke-width="2.5" points="${cpts.map(p=>p.join(',')).join(' ')}"/>`;cpts.forEach(p=>svg+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#0f9d8b" stroke="#fff" stroke-width="1.5"/>`);[0,Math.floor(uniq.length/3),Math.floor(uniq.length*2/3),uniq.length-1].forEach(i=>svg+=`<text x="${x(i)}" y="${H-16}" text-anchor="middle" fill="#94a3b8" font-size="10">${uniq[i].slice(5)}</text>`);svg+='</svg>';$('chart').innerHTML=svg}
 function renderActualTable(){const a=seriesFor(currentPort).slice(-14);$('actualTable').innerHTML=a.map((x,i)=>{const diff=i?x.value-a[i-1].value:0;const cls=diff>=0?'good':'warn';return `<tr><td>${x.date}</td><td class="num">${fmt(x.value)}</td><td class="num ${cls}">${i?(diff>=0?'+':'')+fmt(diff):'—'}</td></tr>`}).join('')}
+
+/* ===== 六模型基线渲染：排名表 / MAPE 对比条 / 分口岸明细 / 融合权重 ===== */
+function modelBacktestInfo(){return (window.TOURISM_DATA||{}).modelBacktest||null}
+function baselineDecisionInfo(){const mb=modelBacktestInfo();return (mb&&mb.baselineDecision)||null}
+function modelMapeList(){const mb=modelBacktestInfo();if(!mb||!mb.macroMape)return[];const notes=mb.modelNotes||{};const w=mb.macroWape||{};const out=Object.keys(mb.macroMape).map(k=>({key:k,name:k,mape:mb.macroMape[k],wape:w[k],note:notes[k]||'',isBaseline:false}));const bm=mb.baselineMape,bw=mb.baselineWape||{};if(bm&&bm.full47!=null)out.push({key:'Baseline',name:'Baseline（站点底座）',mape:bm.full47,wape:bw.blend_full47!=null?bw.blend_full47:null,note:notes.Baseline||'',isBaseline:true});return out.sort((a,b)=>a.mape-b.mape)}
+function renderBaselineModels(){
+  const tb=$('baselineModelTable');if(!tb)return;
+  const list=modelMapeList();
+  if(!list.length){tb.innerHTML='<tr><td colspan="4" class="empty">暂无回测结果</td></tr>';return}
+  const mb=modelBacktestInfo();
+  const wapes=mb.macroWape||{};
+  tb.innerHTML=list.map(m=>{
+    const isBase=!!m.isBaseline;
+    const cls=isBase?' class="good"':'';
+    const wv=m.wape!=null?m.wape:(wapes[m.key]!=null?wapes[m.key]:null);
+    return `<tr${cls}><td>${escapeHtml(m.name)}</td><td class="num ${isBase?'good':''}">${m.mape.toFixed(2)}%</td><td class="num">${wv!=null&&isFinite(wv)?wv.toFixed(2)+'%':'—'}</td><td>${escapeHtml(m.note)}</td></tr>`;
+  }).join('');
+  const sub=$('baselineTableSub');
+  if(sub&&mb){
+    const bm2=mb.baselineMape||{};
+    const b=bm2.sameWindow!=null?` · 站点底座同口径 ${bm2.sameWindow.toFixed(2)}%`:'';
+    sub.textContent=`未来${mb.horizon||7}天 · 六口岸宏平均 MAPE · ${mb.nOrigins||'—'}个滚动起点${b}`;
+  }
+}
+function renderModelCompare(){
+  const box=$('modelCompareChart');if(!box)return;
+  const list=modelMapeList();
+  if(!list.length){box.innerHTML='<div class="empty">暂无回测结果</div>';return}
+  const max=Math.max(...list.map(m=>m.mape));
+  const best=list[0];
+  box.innerHTML=list.map(m=>{
+    const pct=Math.max(2,m.mape/max*100);
+    const isBest=m.key===best.key;
+    return `<div class="mc-bar-row"><div class="mc-bar-label">${escapeHtml(m.name)}</div><div class="mc-bar-track"><div class="mc-bar-fill ${isBest?'best':''}" style="width:${pct.toFixed(1)}%"></div></div><div class="mc-bar-value ${isBest?'best':''}">${m.mape.toFixed(2)}%</div></div>`;
+  }).join('')+`<div class="mc-legend"><span><i class="best"></i>最优 ${escapeHtml(best.name)}</span><span><i class="other"></i>其余模型 / 策略</span></div><div class="mc-sub">横条长度按宏平均 MAPE 归一化（${mb0().nOrigins||47} 个滚动起点口径）；Baseline 为站点实际采用的预测底座，其详细选型过程见下方「底座选型」卡片。</div>`;
+  const sub=$('modelCompareSub');
+  if(sub)sub.textContent=`横轴为宏平均 MAPE（%），越短越好 · 最优 ${best.name} ${best.mape.toFixed(2)}%`;
+}
+function mb0(){return modelBacktestInfo()||{}}
+function renderPortModelTable(){
+  const head=$('portModelHeadRow'),body=$('portModelBody');if(!head||!body)return;
+  const mb=modelBacktestInfo();
+  if(!mb||!mb.perPort){head.innerHTML='';body.innerHTML='<tr><td class="empty">暂无数据</td></tr>';return}
+  const models=(mb.models||[]).filter(m=>m!=='Ensemble').concat(['Ensemble']);
+  const bd=baselineDecisionInfo();
+  head.innerHTML='<th>口岸</th>'+models.map(m=>`<th class="num">${escapeHtml(m)}</th>`).join('')+'<th class="num">最优单模型</th><th class="num">站点底座</th>';
+  body.innerHTML=PORTS.map(p=>{
+    const info=mb.perPort[p];if(!info||!info.models)return '';
+    const cells=models.map(m=>{
+      const v=info.models[m]?info.models[m].mape:null;
+      const isBest=m===info.best_single;
+      return `<td class="num ${isBest?'good':''}">${v!=null&&isFinite(v)?v.toFixed(2)+'%':'—'}</td>`;
+    }).join('');
+    const bm=info.blend_mape;
+    const bmTip=info.blend_mape_same_window!=null?`（同口径 ${info.blend_mape_same_window.toFixed(2)}%）`:'';
+    return `<tr><td>${escapeHtml(p)}</td>${cells}<td class="num">${escapeHtml(info.best_single||'—')}</td><td class="num good" title="${escapeHtml((bd&&bd.label)||'站点底座')}${bmTip}">${bm!=null&&isFinite(bm)?bm.toFixed(2)+'%':'—'}</td></tr>`;
+  }).join('');
+  const sub=$('portModelSub');
+  if(sub)sub.textContent=`同一模型在不同口岸的表现差异 · 绿色为该口岸最优单模型 · 最右列为站点底座（${(bd&&bd.label)||'Prophet 锚定融合'}）在该口岸的回测 MAPE · ${mb.nOrigins||'—'}个滚动起点`;
+}
+function renderFusionWeights(){
+  const head=$('fusionWeightHeadRow'),body=$('fusionWeightBody');if(!head||!body)return;
+  const mb=modelBacktestInfo();
+  if(!mb||!mb.perPort){head.innerHTML='';body.innerHTML='<tr><td class="empty">暂无数据</td></tr>';return}
+  const models=mb.models||[];
+  head.innerHTML='<th>口岸</th>'+models.map(m=>`<th class="num">${escapeHtml(m)}</th>`).join('')+'<th class="num">训练样本</th>';
+  body.innerHTML=PORTS.map(p=>{
+    const info=mb.perPort[p];if(!info)return '';
+    const w=info.fusion_weights||{};
+    const cells=models.map(m=>`<td class="num">${w[m]!=null?(w[m]*100).toFixed(1)+'%':'—'}</td>`).join('');
+    return `<tr><td>${escapeHtml(p)}</td>${cells}<td class="num">${info.n_samples!=null?info.n_samples+' 天':'—'}</td></tr>`;
+  }).join('');
+  const sub=$('fusionWeightSub');
+  if(sub)sub.textContent=mb.generatedAt?`按各模型回测 MAPE 反比加权 · 训练于 ${mb.dataSource||'新六口岸数据'} · 生成于 ${mb.generatedAt}`:'按各模型回测 MAPE 反比加权';
+}
+function renderBaselineDecision(){
+  const head=$('baselineDecisionHeadRow'),body=$('baselineDecisionBody'),ul=$('baselineDecisionNote');
+  if(!head||!body)return;
+  const bd=baselineDecisionInfo();
+  if(!bd){head.innerHTML='';body.innerHTML='<tr><td class="empty">暂无选型记录</td></tr>';if(ul)ul.innerHTML='';return}
+  const sw=bd.sameWindowMacroMape||{},full=bd.candidateTableFull||{};
+  const LABEL={
+    'Blend_075':'Prophet 锚定融合（本站底座）',
+    'Prophet':'Prophet 单模型',
+    'AdaptiveW':'自适应权重（扩展窗口逐起点选权重）',
+    'SelectDiscrete':'离散择优（Prophet / 融合 二选一）',
+    'Ensemble_inv2':'六模型逆方差融合'
+  };
+  const NOTE={
+    'Blend_075':'✓ 站点实际采用：0.75×Prophet + 0.25×六模型逆方差融合',
+    'Prophet':'全窗口最优单模型，四个时间子窗口中均为最优',
+    'AdaptiveW':'样本外逐起点选权重；仅从第 13 个起点起可评估',
+    'SelectDiscrete':'样本外二选一；仅从第 13 个起点起可评估',
+    'Ensemble_inv2':'六模型按回测 MAPE 反比加权'
+  };
+  const ORDER=['Blend_075','Prophet','AdaptiveW','SelectDiscrete','Ensemble_inv2'];
+  head.innerHTML='<th>候选底座策略</th><th class="num">同口径 MAPE</th><th class="num">全窗口 MAPE</th><th>说明</th>';
+  body.innerHTML=ORDER.filter(k=>sw[k]!=null).map(k=>{
+    const used=(k==='Blend_075');
+    const limited=(k==='AdaptiveW'||k==='SelectDiscrete');
+    return `<tr${used?' class="good"':''}><td>${escapeHtml(LABEL[k]||k)}</td><td class="num ${used?'good':''}">${sw[k].toFixed(2)}%</td><td class="num">${full[k]!=null&&isFinite(full[k])?full[k].toFixed(2)+'%':'—'}</td><td>${escapeHtml(NOTE[k]||'')}${limited?'<br><span style="color:#94a3b8">（该策略需历史起点积累，故「全窗口」列实为 35 起点口径）</span>':''}</td></tr>`;
+  }).join('');
+
+  const items=[];
+  const nc=bd.nestedCheck||{};
+  const mp=nc.macro_second_half_per_port,mg=nc.macro_second_half_global_075;
+  if(mp!=null&&mg!=null){
+    items.push(`嵌套检验（防止事后挑选）：用「前半段起点」选权重，再在「后半段起点」上检验。全局固定权重 w=0.75 的后半段宏平均 MAPE 为 ${mg.toFixed(2)}%，逐口岸各自调权为 ${mp.toFixed(2)}% —— 逐口岸调权反而更差（权重噪声大于收益），因此采用全局固定权重。`);
+  }
+  const pt=bd.pairedTests||{};
+  const key='Blend_075_vs_Prophet_全47起点';
+  const t=pt[key]||pt['Blend_075_vs_Prophet_全47起点'];
+  if(t){
+    items.push(`配对检验（底座 vs 纯 Prophet，全部 ${t.n} 个「口岸×起点」配对）：平均误差差 ${t.mean_diff>=0?'+':''}${t.mean_diff}pp，中位差 ${t.median_diff>=0?'+':''}${t.median_diff}pp，底座更优的比例 ${(t.win_rate*100).toFixed(1)}%（t 检验 p=${t.p_ttest}，Wilcoxon p=${t.p_wilcoxon}）。`);
+  }
+  (bd.rationale||[]).forEach(r=>items.push(r));
+  if(ul)ul.innerHTML=items.map(t2=>`<li>${escapeHtml(t2)}</li>`).join('');
+  const sub=$('baselineDecisionSub');
+  if(sub)sub.textContent=`${bd.label||'Prophet 锚定融合'} · 同口径宏平均 ${(sw['Blend_075']!=null?sw['Blend_075'].toFixed(2):'—')}%（${Object.keys(bd.sameWindowMacroMape||{}).length} 种候选策略同口径对比）`;
+}
+function renderMetricNote(){
+  const ul=$('metricNoteList');if(!ul)return;
+  const mb=modelBacktestInfo();
+  const items=[];
+  if(mb){
+    items.push(`六个基线模型：Naive（季节朴素）、SARIMA（差分+周季节 ARIMA）、Prophet（分段趋势+傅里叶季节+节假日回归）、XGBoost 与 RandomForest（滞后/滚动/同比特征）、SimpleLSTM（单隐层序列模型）。`);
+    items.push(`回测方式：每个口岸 ${mb.nOrigins||'—'} 个滚动预测起点，每个起点用「该起点之前」的全部数据训练、预测未来 ${mb.horizon||7} 天；六模型在同一批起点上对比。`);
+    items.push(`训练数据：2021-01-01 起的完整序列，按各口岸「运营起点」截断（剔除疫情低位期与未开埠的连续 0 值段），训练样本下限 ${mb.trainMin||'—'} 天。`);
+    if(mb.fusionSchemeMacro&&Object.keys(mb.fusionSchemeMacro).length){
+      const sc=Object.entries(mb.fusionSchemeMacro).map(([k,v])=>`${k} ${v.toFixed(2)}%`).join('、');
+      items.push(`融合方案对比（样本外宏平均 MAPE）：${sc}；最终采用 ${mb.bestFusionScheme||'—'}。权重只用该起点之前的历史误差计算，不存在信息泄露。`);
+    }
+    items.push(`指标口径：MAPE 剔除实际值低于「训练期中位数 1%」的样本（如 2025-09-24 台风天，香港国际机场入境骤降至 123 人，近零分母会把误差放大到数千个百分点）；同时给出 WAPE（加权绝对百分比误差）作为不受近零分母影响的对照指标。`);
+    const bd=baselineDecisionInfo();
+    if(bd){
+      const bm=mb.baselineMape||{},bw=mb.baselineWape||{};
+      items.push(`站点底座：${bd.label||'Prophet 锚定融合'} —— 全局固定权重 ${(bm.weightProphet!=null?bm.weightProphet:0.75)}×Prophet + ${(bm.weightProphet!=null?(1-bm.weightProphet).toFixed(2):0.25)}×六模型逆方差融合。该权重由「前半段选参、后半段检验」的嵌套检验确定，并通过配对检验；六种候选策略的同口径对比见下方「底座选型」卡片。`);
+      items.push(`底座稳健性：底座的全窗口宏平均 WAPE 为 ${bw.blend_full47!=null?bw.blend_full47.toFixed(2)+'%':'—'}，优于纯 Prophet（${bw.prophet_full47!=null?bw.prophet_full47.toFixed(2)+'%':'—'}）与纯六模型融合（${bw.ensemble_full47!=null?bw.ensemble_full47.toFixed(2)+'%':'—'}），两个指标口径一致。`);
+    }
+  }else{
+    items.push('暂无回测结果。');
+  }
+  ul.innerHTML=items.map(t=>`<li>${escapeHtml(t)}</li>`).join('');
+}
+function renderBaselineSection(){renderBaselineModels();renderModelCompare();renderPortModelTable();renderFusionWeights();renderBaselineDecision();renderMetricNote();
+  const el=$('expBaselineFlow');if(el){const mb=modelBacktestInfo();el.textContent=mb?('六模型加权融合（'+Object.keys(mb.macroMape||{}).length+' 组）'):'六模型加权融合';}}
 function defaultRoles(){const event=$('eventInput').value.trim();return {trend:{adj:2.0,daily:null,text:'周季节性显著，周末需求高于工作日；融合基线已捕捉主要周期，建议小幅上调。'},event:{adj:event?4.5:0,daily:null,text:event?`识别到事件信息“${event}”，建议评估短期增量，但需等待事实核验。`:'未提供外部事件信息，本角色不额外调整基线。'},risk:{adj:-2.5,daily:null,text:'建议保留2%—3%下行缓冲，重点关注异常日和外部事件的不确定性。'}}}
 function renderRoleSummary(){const r=(roleData&&roleData.trend)?roleData:defaultRoles();$('roleSummary').innerHTML=[['trend','趋势分析师',r.trend],['event','事件策略师',r.event],['risk','风险审核员',r.risk]].map(([k,n,v])=>`<div class="role-mini"><div class="role-top"><span class="role-name">${n}</span><span class="role-badge ${k}">${v.adj>=0?'+':''}${v.adj.toFixed(1)}%</span></div><div class="role-text">${v.text}</div></div>`).join('')}
 function renderFlow(){const n=(t,c='')=>`<span class="flow-node ${c}">${t}</span>`;const a='<span class="flow-arrow">→</span>';let html='';if(currentMode==='chain')html=n('输入数据')+a+n('趋势分析师','primary')+a+n('事件策略师','orange')+a+n('风险审核员','red')+a+n('汇总建议','teal');if(currentMode==='parallel')html=n('输入数据')+a+n('任务分发','primary')+a+n('趋势 | 事件 | 风险')+a+n('分歧汇总','teal');if(currentMode==='hybrid')html=n('输入数据')+a+n('第一轮：平行分析','primary')+a+n('第二轮：链式修正','orange')+a+n('共识输出','teal');if(currentMode==='human')html=n('输入数据')+a+n('AI角色分析','primary')+a+n('人类介入','orange')+a+n('重新分析','red')+a+n('最终决策','teal');$('flow').innerHTML=html}
@@ -676,12 +897,54 @@ function updateCalibration(){
   renderChart();
   if($('kpiCalibrated'))$('kpiCalibrated').textContent=fmt(calibratedTotal(currentPort));
 }
+
+/* ===== 实验运行记录：每次画布运行落地一条，实验管理页与报告中心共用 ===== */
+const RUN_LOG_KEY='tourismcast_run_log';
+let runLog=[];
+function loadRunLog(){try{const raw=localStorage.getItem(RUN_LOG_KEY);runLog=raw?JSON.parse(raw):[]}catch(e){runLog=[]}if(!Array.isArray(runLog))runLog=[];return runLog}
+function saveRunLog(){try{localStorage.setItem(RUN_LOG_KEY,JSON.stringify(runLog.slice(-60)))}catch(e){}}
+function recordRun(rec){loadRunLog();runLog.push(rec);if(runLog.length>60)runLog=runLog.slice(-60);saveRunLog();renderRunPanel();renderRunHistory();return rec}
+function lastRun(){loadRunLog();return runLog.length?runLog[runLog.length-1]:null}
+function renderRunPanel(){
+  const box=$('runResultPanel');if(!box)return;
+  const r=lastRun();
+  if(!r){box.innerHTML='<div class="empty-state">尚无运行记录。点击上方「启动协作分析」后，本面板会显示本次实验的实时结果。</div>';return}
+  const roles=(r.roles||[]).map(x=>`<div class="run-role"><span class="rr-name">${escapeHtml(x.name)}</span><span class="rr-adj ${x.adjustment>=0?'up':'down'}">${x.adjustment>=0?'+':''}${(+x.adjustment).toFixed(1)}%</span><span class="rr-model">${escapeHtml(x.model||'')}</span><div class="rr-reason">${escapeHtml(String(x.reason||''))}</div></div>`).join('');
+  const dly=(r.daily||[]).map((d,i)=>`<td>${d==null?'—':(d>=0?'+':'')+(+d).toFixed(1)+'%'}</td>`).join('');
+  box.innerHTML=`
+    <div class="run-meta">
+      <div><span>运行编号</span><b>#${r.seq}</b></div>
+      <div><span>时间</span><b>${escapeHtml(r.time)}</b></div>
+      <div><span>口岸</span><b>${escapeHtml(r.portLabel||r.port)}</b></div>
+      <div><span>预测起点</span><b>${escapeHtml(r.origin)}</b></div>
+      <div><span>协作模式</span><b>${escapeHtml(r.modeName||r.mode)}</b></div>
+      <div><span>AI 来源</span><b class="rr-src">${escapeHtml(r.aiSource||'—')}</b></div>
+    </div>
+    <div class="run-kpi">
+      <div><span>基线 7 日合计</span><b>${fmt(r.baseline)}</b></div>
+      <div><span>校准后 7 日合计</span><b class="rr-cal">${fmt(r.calibrated)}</b></div>
+      <div><span>相对基线</span><b class="${r.diff>=0?'rr-up':'rr-down'}">${r.diff>=0?'+':''}${r.diff.toFixed(2)}%</b></div>
+      <div><span>回测 MAPE</span><b>${r.mape!=null?r.mape.toFixed(2)+'%':'—'}</b></div>
+    </div>
+    <div class="run-roles">${roles||'<div class="empty-state">本次运行没有 AI 角色节点。</div>'}</div>
+    ${(r.daily||[]).length?`<div class="run-daily-wrap"><div class="run-sub">逐日调整（相对基线）</div><table class="run-daily"><thead><tr><th>日期</th>${r.dates.map(d=>`<th>${escapeHtml(d.slice(5))}</th>`).join('')}</tr></thead><tbody><tr><td>调整</td>${dly}</tr></tbody></table></div>`:''}
+  `;
+}
+function renderRunHistory(){
+  const box=$('runHistoryTable');if(!box)return;
+  loadRunLog();
+  if(!runLog.length){box.innerHTML='<div class="empty-state">暂无历史运行记录。</div>';return}
+  box.innerHTML=`<table class="data-table"><thead><tr><th>#</th><th>时间</th><th>口岸</th><th>起点</th><th>模式</th><th>基线</th><th>校准后</th><th>相对基线</th><th>AI 来源</th></tr></thead><tbody>${
+    runLog.slice().reverse().map(r=>`<tr><td>#${r.seq}</td><td>${escapeHtml(r.time)}</td><td>${escapeHtml(r.portLabel||r.port)}</td><td>${escapeHtml(r.origin)}</td><td>${escapeHtml(r.modeName||r.mode)}</td><td>${fmt(r.baseline)}</td><td>${fmt(r.calibrated)}</td><td class="${r.diff>=0?'rr-up':'rr-down'}">${r.diff>=0?'+':''}${r.diff.toFixed(2)}%</td><td>${escapeHtml(String(r.aiSource||'').slice(0,26))}</td></tr>`).join('')}</tbody></table>`;
+}
+
+
 /* ===== AI 上下文构造：把真实历史序列、基线逐日值、MAPE 喂给模型 ===== */
 function weekdayOf(dateStr){const d=new Date(dateStr+'T00:00:00');return ['周日','周一','周二','周三','周四','周五','周六'][d.getDay()]}
 function buildAIContext(){
   const port=currentPort;
   const actual=seriesFor(port)||[];
-  const base=latest(port).predictions.Ensemble||[];
+  const base=baselineSeries(port);
   const recent=actual.slice(-14).map(x=>({date:x.date,weekday:weekdayOf(x.date),value:Math.round(x.value)}));
   const prev=actual.slice(-28,-14).map(x=>({date:x.date,weekday:weekdayOf(x.date),value:Math.round(x.value)}));
   const baselineDaily=base.map(x=>({date:x.date,weekday:weekdayOf(x.date),value:Math.round(x.value)}));
@@ -701,7 +964,40 @@ function buildAIContext(){
     prev14Avg:prevAvg,
     recentVsPrevPct:Number(wow.toFixed(2)),
     baselineDaily:baselineDaily,
+    baselineModels:baselineComposition(port),
     event:$('eventInput').value.trim()||'无额外事件信息'
+  };
+}
+/* 基线组成：融合基线由哪些模型、按什么权重构成 —— 让 AI 知道底座的构成与置信度 */
+/* 该口岸实际采用的基线策略名（人类可读） */
+function baselineStrategyLabel(port){
+  const bd=baselineDecisionInfo();
+  if(bd&&bd.label)return bd.label;
+  const fc=(window.TOURISM_DATA.latestForecast||{})[port];
+  if(fc&&fc.strategy)return fc.strategy;
+  const mb=modelBacktestInfo();
+  if(mb&&mb.perPort&&mb.perPort[port]&&mb.perPort[port].final_choice)return mb.perPort[port].final_choice.replace('Ensemble_','六模型融合·');
+  return '';
+}
+function baselineComposition(port){
+  const mb=modelBacktestInfo();if(!mb||!mb.perPort)return null;
+  const info=mb.perPort[port];if(!info)return null;
+  const bd=baselineDecisionInfo();
+  const bm=mb.baselineMape||{};
+  const wProphet=bm.weightProphet!=null?bm.weightProphet:0.75;
+  const fw=info.fusion_weights||{};
+  const models=Object.keys(fw).map(k=>({model:k,weight:+(fw[k]*100).toFixed(1),mape:info.models&&info.models[k]?info.models[k].mape:null}));
+  const fc=(window.TOURISM_DATA.latestForecast||{})[port];
+  const fcModels=fc?Object.keys(fc.predictions||{}).filter(k=>k!=='Ensemble'&&k!=='Baseline'):[];
+  return {
+    description:`Prophet 锚定融合：${(wProphet*100).toFixed(0)}%×Prophet + ${((1-wProphet)*100).toFixed(0)}%×六模型逆方差融合（Naive/SARIMA/Prophet/XGBoost/RandomForest/SimpleLSTM）`,
+    weights:models,
+    weightProphet:+(wProphet*100).toFixed(1),
+    weightEnsemble:+((1-wProphet)*100).toFixed(1),
+    ensembleMape:info.models&&info.models.Ensemble?info.models.Ensemble.mape:null,
+    baselineMape:info.blend_mape!=null?info.blend_mape:null,
+    bestSingle:info.best_single,
+    futureModels:fcModels
   };
 }
 const ROLE_META={trend:{name:'趋势分析师',duty:'分析历史趋势、周季节与融合基线，给出小幅调整建议。'},event:{name:'事件策略师',duty:'分析外部事件、交通、政策与竞争因素，区分事实和假设。'},risk:{name:'风险审核员',duty:'复核其他角色建议，寻找反例、过度乐观假设与下行风险。'}};
@@ -776,7 +1072,7 @@ async function runGraph(models){
         const def=nodeRoleDef(node);
         const prompt=JSON.stringify({...common,role:def.prompt,previousConclusions:ctx,output:{adjustment:0,reason:''}});
         const r=await requestRole(models,def.model,system,prompt);
-        nodeResults[node.id]={kind:'ai',name:roleLabel(node.role),role:node.role,adjustment:r.adjustment,reason:r.reason,model:r.model};
+        nodeResults[node.id]={kind:'ai',name:roleLabel(node.role),role:node.role,adjustment:r.adjustment,reason:r.reason,daily:r.daily||null,model:r.model};
         node.gstatus='done';
       }catch(e){
         if(e&&e.aborted)throw e;
@@ -803,7 +1099,8 @@ async function runAnalysis(){
     aiSource=list.map(r=>r.name+'：'+(r.model==='offline'?'离线示例':r.model)).join('；');
     $('roleSource').textContent=aiSource+(list.some(r=>r.model==='offline')?' · 部分节点示例回退':' · 真实调用');
     renderFlowInstance('画布执行完成：'+graphSummary()+'。结果已返回校准面板，可继续人类校准。');
-    toast('画布实验运行完成');
+    recordRun(buildRunRecord(results));
+    toast('画布实验运行完成 · 结果已写入实验记录');
   }catch(error){
     if(error&&error.aborted){renderFlowInstance('已在人类节点选择中止，本次运行未产生结果。');toast('已中止运行')}
     else{
@@ -883,6 +1180,35 @@ function applyAIResult(nodeResults){
   updateCalibration();
   renderChart();
 }
+
+function buildRunRecord(results){
+  loadRunLog();
+  const list=Object.values(results||{}).filter(r=>r.kind==='ai');
+  const base=baselineTotal(currentPort);
+  const cal=calibratedTotal(currentPort);
+  const ser=calibratedSeries(currentPort);
+  const baseSer=baselineSeries(currentPort);
+  const daily=[];
+  const dates=[];
+  for(let i=0;i<Math.min(7,ser.length);i++){
+    const b=baseSer[i]?baseSer[i].value:0;
+    daily.push(b>0?Math.round((ser[i].value/b-1)*10000)/100:null);
+    dates.push(ser[i].date);
+  }
+  return {
+    seq:(runLog.length?runLog[runLog.length-1].seq:0)+1,
+    time:new Date().toLocaleString('zh-CN',{hour12:false}),
+    port:currentPort,portLabel:portLabel(),
+    origin:reportOriginOf(),mode:currentMode,modeName:(MODE_INFO[currentMode]&&MODE_INFO[currentMode].name)||currentMode,
+    baseline:Math.round(base),calibrated:Math.round(cal),
+    diff:base>0?(cal/base-1)*100:0,
+    mape:(()=>{const m=mapeFor(currentPort);return m==null||!isFinite(m)?null:m})(),
+    aiSource:list.map(r=>r.name+'：'+(r.model==='offline'?'离线示例':r.model)).join('；'),
+    roles:list.map(r=>({name:r.name,adjustment:+r.adjustment,reason:r.reason,model:r.model==='offline'?'离线示例':r.model})),
+    daily:daily,dates:dates
+  };
+}
+
 function normalizeDaily(d){if(!Array.isArray(d))return null;const a=d.map(x=>typeof x==='number'&&isFinite(x)?Math.max(-10,Math.min(10,x)):null);if(a.length!==7||a.some(x=>x===null))return null;return a}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function rolePrompt(role){return `你是一个${role.name}，你需要提供${role.duty}`}
@@ -956,8 +1282,8 @@ function applyCalib(){
   updateCalibration();markGraphChanged();toast('已应用到滑杆，可继续手动微调');
 }
 function cancelCalib(){calibSuggestion=null;$('calibAiBox').style.display='none'}
-function reportOriginOf(){/* 优先采用用户在「预测窗口起点」中填写的值——这是本次预测实际使用的窗口起点；未填写时回退到该口岸基线预测的默认起点 */const manual=($('originInput')&&$('originInput').value)||'';if(manual)return manual;if(currentPort==='__imported__'&&importedDataset)return importedDataset.rows[importedDataset.rows.length-1].date;return (window.TOURISM_DATA.latestForecast[currentPort]||{}).origin||'—';}function reportHorizonOf(){const b=latest(currentPort).predictions.Ensemble;return b?b.length:0}function updateReport(){const origin=reportOriginOf();const horizon=reportHorizonOf();const base=baselineTotal(currentPort);const cal=calibratedTotal(currentPort);const set=(id,text)=>{const el=$(id);if(el)el.textContent=text};set('reportPort',portLabel());set('reportOrigin',origin);set('reportHorizon',horizon?('未来'+horizon+'天'):'—');set('reportMode',(MODE_INFO[currentMode]&&MODE_INFO[currentMode].name)||currentMode);set('reportAiSource',aiSource||'离线示例');const diff=base?((cal-base)/base*100):0;set('reportDiff',(diff>=0?'+':'')+diff.toFixed(2)+'% · '+fmt(cal));set('reportSubtitle',`TourismCast 2.0 · ${portLabel()} · ${origin} 起 ${horizon} 天 · ${(MODE_INFO[currentMode]&&MODE_INFO[currentMode].name)||currentMode} · ${aiSource||'离线示例'}`);$('reportBaseline').textContent=currentPort==='__imported__'&&importedDataset?`${importedDataset.name}（用户导入）自 ${origin} 起未来${horizon}天的季节性基线预测合计为 ${fmt(base)} 人。基线由本地同星期历史均值生成，回测 MAPE 为 ${importedMape().toFixed(2)}%。`:`${currentPort}自 ${origin} 起未来${horizon}天的融合基线预测合计为 ${fmt(base)} 人。基线由 Holt-Winters 与 Ridge 等权融合得到，历史回测 MAPE 为 ${mapeFor(currentPort).toFixed(2)}%。`;const src=$('reportSourceText');if(src)src.textContent=currentPort==='__imported__'&&importedDataset?`用户导入「${importedDataset.name}」，共 ${importedDataset.rows.length} 条记录，时间范围 ${importedDataset.rows[0].date} 至 ${importedDataset.rows[importedDataset.rows.length-1].date}；基线为本地同星期历史均值，非香港入境事务处官方数据。`:'香港入境事务处，每日出入境人次统计数字；数据截至 2026-12-02。统计口径：入境 / 总计。';const r=(roleData&&roleData.trend)?roleData:defaultRoles();const custom=(r.custom||[]).map(x=>`<li>${escapeHtml(x.name)}：建议调整 ${x.adjustment>=0?'+':''}${x.adjustment.toFixed(1)}%。${escapeHtml(x.reason)}</li>`).join('');$('reportRoles').innerHTML=`<li>趋势分析师：建议调整 ${r.trend.adj>=0?'+':''}${r.trend.adj.toFixed(1)}%。${escapeHtml(r.trend.text)}</li><li>事件策略师：建议调整 ${r.event.adj>=0?'+':''}${r.event.adj.toFixed(1)}%。${escapeHtml(r.event.text)}</li><li>风险审核员：建议调整 ${r.risk.adj.toFixed(1)}%。${escapeHtml(r.risk.text)}</li>${custom}`;/* 逐日明细：基线 vs 校准后，逐日展示调整幅度 */const bs=latest(currentPort).predictions.Ensemble||[];const cs=calibratedSeries(currentPort);const body=$('reportDaily');if(body){body.innerHTML=bs.map((b,i)=>{const cv=cs[i]?cs[i].value:b.value;const ad=cs[i]?cs[i].adjustment:0;return `<tr><td>${escapeHtml(b.date)}</td><td class="num">${fmt(b.value)}</td><td class="num">${fmt(cv)}</td><td class="num ${ad>0?'good':(ad<0?'warn':'')}">${ad>=0?'+':''}${ad.toFixed(2)}%</td></tr>`}).join('')}$('reportHuman').textContent=`协作模式：${(MODE_INFO[currentMode]&&MODE_INFO[currentMode].name)||currentMode}。融合基线预测合计为 ${fmt(base)} 人，角色建议与人类校准后预测合计为 ${fmt(cal)} 人，校准面板最终值为 ${$('finalValue').textContent} 人，相对基线 ${diff>=0?'+':''}${diff.toFixed(2)}%。人类复核次数：${$('humanReviewCount').value||0}。调整理由：${$('humanReason').value.trim()||'尚未填写'}。`}
-function exportReport(){const data={reportType:'TourismCast决策报告',port:currentPort,portLabel:portLabel(),origin:reportOriginOf(),horizon:reportHorizonOf(),mode:graphSchemeName(),graph:{nodes:graphNodes.length,edges:graphEdgesData.length},roleModels:roleModels(),baselineTotal:Math.round(baselineTotal(currentPort)),calibratedTotal:Math.round(calibratedTotal(currentPort)),baselineDaily:latest(currentPort).predictions.Ensemble.map(x=>({date:x.date,value:Math.round(x.value)})),actualLatest:seriesFor(currentPort).length?seriesFor(currentPort)[seriesFor(currentPort).length-1]:null,mape:mapeFor(currentPort),aiSourceLabel:aiSource,calibratedDaily:calibratedSeries(currentPort).map(x=>({date:x.date,value:Math.round(x.value),adjustment:Number(x.adjustment.toFixed(3))})),finalTotal:$('finalValue').textContent,roles:(roleData&&roleData.trend)?roleData:defaultRoles(),customRoles:customRoles.map(r=>({name:r.name,prompt:r.prompt})),humanReason:$('humanReason').value,humanReviewCount:+$('humanReviewCount').value||0,aiCalibration:calibTrace,weights:{trend:+$('trendWeight').value,event:+$('eventWeight').value,risk:+$('riskWeight').value,custom:[...document.querySelectorAll('#customWeightRows .cw')].map(i=>({name:(customRoles.find(r=>r.id===i.dataset.lid)||{}).name||i.dataset.lid,value:+i.value}))},dataSource:currentPort==='__imported__'&&importedDataset?`用户导入：${importedDataset.name}（${importedDataset.rows.length} 条，${importedDataset.rows[0].date} 至 ${importedDataset.rows[importedDataset.rows.length-1].date}）`:'香港入境事务处，截至2026-12-02',notice:aiSource==='离线示例'?'离线示例输出':'AI 分析结果，需人工核验'};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`TourismCast_${currentPort}_决策报告.json`;a.click();URL.revokeObjectURL(a.href);toast('报告已导出');archiveReport('export')}
+function reportOriginOf(){/* 优先采用用户在「预测窗口起点」中填写的值——这是本次预测实际使用的窗口起点；未填写时回退到该口岸基线预测的默认起点 */const manual=($('originInput')&&$('originInput').value)||'';if(manual)return manual;if(currentPort==='__imported__'&&importedDataset)return importedDataset.rows[importedDataset.rows.length-1].date;return (window.TOURISM_DATA.latestForecast[currentPort]||{}).origin||'—';}function reportHorizonOf(){const b=baselineSeries(currentPort);return b?b.length:0}function updateReport(){const origin=reportOriginOf();const horizon=reportHorizonOf();const base=baselineTotal(currentPort);const cal=calibratedTotal(currentPort);const set=(id,text)=>{const el=$(id);if(el)el.textContent=text};set('reportPort',portLabel());set('reportOrigin',origin);set('reportHorizon',horizon?('未来'+horizon+'天'):'—');set('reportMode',(MODE_INFO[currentMode]&&MODE_INFO[currentMode].name)||currentMode);set('reportAiSource',aiSource||'离线示例');const diff=base?((cal-base)/base*100):0;set('reportDiff',(diff>=0?'+':'')+diff.toFixed(2)+'% · '+fmt(cal));set('reportSubtitle',`TourismCast 2.0 · ${portLabel()} · ${origin} 起 ${horizon} 天 · ${(MODE_INFO[currentMode]&&MODE_INFO[currentMode].name)||currentMode} · ${aiSource||'离线示例'}`);$('reportBaseline').textContent=currentPort==='__imported__'&&importedDataset?`${importedDataset.name}（用户导入）自 ${origin} 起未来${horizon}天的季节性基线预测合计为 ${fmt(base)} 人。基线由本地同星期历史均值生成，回测 MAPE 为 ${importedMape().toFixed(2)}%。`:`${currentPort}自 ${origin} 起未来${horizon}天的融合基线预测合计为 ${fmt(base)} 人。基线由六个模型（Naive / SARIMA / Prophet / XGBoost / RandomForest / SimpleLSTM）构成，采用「Prophet 锚定融合」策略——${(()=>{const c=baselineComposition(currentPort);return c?`${c.weightProphet}%×Prophet + ${c.weightEnsemble}%×六模型逆方差融合`:'0.75×Prophet + 0.25×六模型逆方差融合'})()}——该权重由「前半段选参、后半段检验」的嵌套检验确定，样本外回测 MAPE 为 ${mapeFor(currentPort).toFixed(2)}%。${(()=>{const c=baselineComposition(currentPort);if(!c||!c.weights||!c.weights.length)return '';const w=c.weights.slice().sort((a,b)=>b.weight-a.weight).map(x=>`${x.model} ${x.weight}%`).join('、');return `六模型内部权重：${w}；该口岸最优单模型为 ${c.bestSingle||'—'}。`})()}`;const src=$('reportSourceText');if(src)src.textContent=currentPort==='__imported__'&&importedDataset?`用户导入「${importedDataset.name}」，共 ${importedDataset.rows.length} 条记录，时间范围 ${importedDataset.rows[0].date} 至 ${importedDataset.rows[importedDataset.rows.length-1].date}；基线为本地同星期历史均值，非香港入境事务处官方数据。`:'香港入境事务处，每日出入境人次统计数字；数据截至 2026-12-02。统计口径：入境 / 总计。';const r=(roleData&&roleData.trend)?roleData:defaultRoles();const custom=(r.custom||[]).map(x=>`<li>${escapeHtml(x.name)}：建议调整 ${x.adjustment>=0?'+':''}${x.adjustment.toFixed(1)}%。${escapeHtml(x.reason)}</li>`).join('');$('reportRoles').innerHTML=`<li>趋势分析师：建议调整 ${r.trend.adj>=0?'+':''}${r.trend.adj.toFixed(1)}%。${escapeHtml(r.trend.text)}</li><li>事件策略师：建议调整 ${r.event.adj>=0?'+':''}${r.event.adj.toFixed(1)}%。${escapeHtml(r.event.text)}</li><li>风险审核员：建议调整 ${r.risk.adj.toFixed(1)}%。${escapeHtml(r.risk.text)}</li>${custom}`;/* 逐日明细：基线 vs 校准后，逐日展示调整幅度 */const bs=baselineSeries(currentPort);const cs=calibratedSeries(currentPort);const body=$('reportDaily');if(body){body.innerHTML=bs.map((b,i)=>{const cv=cs[i]?cs[i].value:b.value;const ad=cs[i]?cs[i].adjustment:0;return `<tr><td>${escapeHtml(b.date)}</td><td class="num">${fmt(b.value)}</td><td class="num">${fmt(cv)}</td><td class="num ${ad>0?'good':(ad<0?'warn':'')}">${ad>=0?'+':''}${ad.toFixed(2)}%</td></tr>`}).join('')}$('reportHuman').textContent=`协作模式：${(MODE_INFO[currentMode]&&MODE_INFO[currentMode].name)||currentMode}。融合基线预测合计为 ${fmt(base)} 人，角色建议与人类校准后预测合计为 ${fmt(cal)} 人，校准面板最终值为 ${$('finalValue').textContent} 人，相对基线 ${diff>=0?'+':''}${diff.toFixed(2)}%。人类复核次数：${$('humanReviewCount').value||0}。调整理由：${$('humanReason').value.trim()||'尚未填写'}。`}
+function exportReport(){const data={reportType:'TourismCast决策报告',port:currentPort,portLabel:portLabel(),origin:reportOriginOf(),horizon:reportHorizonOf(),mode:graphSchemeName(),graph:{nodes:graphNodes.length,edges:graphEdgesData.length},roleModels:roleModels(),baselineTotal:Math.round(baselineTotal(currentPort)),calibratedTotal:Math.round(calibratedTotal(currentPort)),baselineDaily:baselineSeries(currentPort).map(x=>({date:x.date,value:Math.round(x.value)})),actualLatest:seriesFor(currentPort).length?seriesFor(currentPort)[seriesFor(currentPort).length-1]:null,mape:mapeFor(currentPort),aiSourceLabel:aiSource,baselineModels:baselineComposition(currentPort),baselineModelBacktest:modelBacktestInfo(),calibratedDaily:calibratedSeries(currentPort).map(x=>({date:x.date,value:Math.round(x.value),adjustment:Number(x.adjustment.toFixed(3))})),finalTotal:$('finalValue').textContent,roles:(roleData&&roleData.trend)?roleData:defaultRoles(),customRoles:customRoles.map(r=>({name:r.name,prompt:r.prompt})),humanReason:$('humanReason').value,humanReviewCount:+$('humanReviewCount').value||0,aiCalibration:calibTrace,weights:{trend:+$('trendWeight').value,event:+$('eventWeight').value,risk:+$('riskWeight').value,custom:[...document.querySelectorAll('#customWeightRows .cw')].map(i=>({name:(customRoles.find(r=>r.id===i.dataset.lid)||{}).name||i.dataset.lid,value:+i.value}))},dataSource:currentPort==='__imported__'&&importedDataset?`用户导入：${importedDataset.name}（${importedDataset.rows.length} 条，${importedDataset.rows[0].date} 至 ${importedDataset.rows[importedDataset.rows.length-1].date}）`:'香港入境事务处，截至2026-12-02',notice:aiSource==='离线示例'?'离线示例输出':'AI 分析结果，需人工核验'};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`TourismCast_${currentPort}_决策报告.json`;a.click();URL.revokeObjectURL(a.href);toast('报告已导出');archiveReport('export')}
 $('eventInput').addEventListener('input',()=>{renderRoleSummary();updateRoleOutputs()});$('humanReviewCount').addEventListener('input',()=>{updateReport();markGraphChanged()});$('humanReason').addEventListener('input',()=>{updateReport()});
 /* ===== 我的页面：Token 充值 / 自定义 API / 历史报告 / 联系方式 ===== */
 const TOKEN_PACKAGES=[{price:10,tokens:5000,label:'体验包'},{price:30,tokens:18000,label:'常用包'},{price:98,tokens:65000,label:'研究包'}];
