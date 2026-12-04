@@ -1,0 +1,7 @@
+name = "tourismcast-work"
+compatibility_date = "2026-12-01"
+main = "worker.js"
+
+# 整个仓库根目录作为静态资源发布（index.html 等在根目录）
+[assets]
+directory = "./"
