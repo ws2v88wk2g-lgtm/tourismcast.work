@@ -1323,21 +1323,36 @@ function renderRechargeLog(){const box=$('rechargeLog');if(!box)return;const log
 function doRecharge(){const p=TOKEN_PACKAGES[selectedPkg];setTokens(getTokens()+p.tokens);const log=rechargeLogEntries();log.push({price:p.price,tokens:p.tokens,time:new Date().toLocaleString('zh-CN')});try{localStorage.setItem('tourismcast_recharge_log',JSON.stringify(log.slice(-20)))}catch(e){}renderTokenBalance();renderRechargeLog();toast(`充值成功（模拟）：+${p.tokens.toLocaleString('zh-CN')} Token`)}
 function getCustomApi(){try{const c=JSON.parse(localStorage.getItem('tourismcast_custom_api')||'null');return c&&typeof c==='object'?{url:(c.url||'').trim(),key:(c.key||'').trim(),model:(c.model||'').trim(),enabled:!!c.enabled}:{url:'',key:'',model:'',enabled:false}}catch(e){return {url:'',key:'',model:'',enabled:false}}}
 function webSearchEnabled(){const el=$('webSearchToggle');return !!(el&&el.checked&&getQianfan().key)}
-function getQianfan(){try{const c=JSON.parse(localStorage.getItem('tourismcast_qianfan')||'null');return c&&typeof c==='object'?{key:(c.key||'').trim(),proxy:(c.proxy||'').trim()}:{key:'',proxy:''}}catch(e){return{key:'',proxy:''}}}
+function getQianfan(){try{const c=JSON.parse(localStorage.getItem('tourismcast_qianfan')||'null');return c&&typeof c==='object'?{key:(c.key||'').trim().replace(/^Bearer\s+/i,''),proxy:(c.proxy||'').trim()}:{key:'',proxy:''}}catch(e){return{key:'',proxy:''}}}
 function defaultQianfanEndpoint(){const host=(window.location&&window.location.hostname)||'';const isLocal=(host==='127.0.0.1'||host==='localhost'||host==='');/* 线上：主站 Worker 已内置 /v2/ai_search 代理，同源请求免 CORS；proxy.tourismcast.work 无 DNS 记录，已弃用 */return isLocal?'/qianfan-search':((window.location&&window.location.origin)||'https://tourismcast.work')}
 function qianfanEndpoint(){const p=getQianfan().proxy;return (p||defaultQianfanEndpoint()).replace(/\/+$/,'')}
 function updateWebSearchHint(msg){const el=$('webSearchHint');if(el)el.textContent=msg}
 async function searchWeb(){
   const cfg=getQianfan();
   if(!cfg.key)throw new Error('no_key');
-  const res=await fetch(qianfanEndpoint()+'/v2/ai_search/web_search',{method:'POST',headers:{'Content-Type':'application/json','X-Qianfan-Key':cfg.key},body:JSON.stringify({messages:[{role:'user',content:webSearchQuery()}],search_source:'baidu_search_v2',resource_type_filter:[{type:'web',top_k:5}],search_recency_filter:'week'})});
+  const query=webSearchQuery();
+  const res=await fetch(qianfanEndpoint()+'/v2/ai_search/web_search',{method:'POST',headers:{'Content-Type':'application/json','X-Qianfan-Key':cfg.key},body:JSON.stringify({messages:[{role:'user',content:query}],search_source:'baidu_search_v2',resource_type_filter:[{type:'web',top_k:8}],query_policy:{enable_rewrite:true},search_recency_filter:'month'})});
   if(!res.ok)throw new Error('HTTP '+res.status);
   const data=await res.json();
-  if(data.code&&data.code!==0)throw new Error(data.msg||('code '+data.code));
-  const list=(data.results||[]).slice(0,5);
-  if(!list.length)throw new Error('empty_results');
+  if(data.code&&String(data.code)!=='0')throw new Error(data.message||data.msg||('code '+data.code));
+  /* 百度千帆 /v2/ai_search/web_search 的返回字段是 references（不是 results）。
+     references 可能是数组，也可能是 {web:[...], video:[...]} 分组对象，这里全部兼容。 */
+  let list=[];
+  const refs=data.references||data.results||(data.data&&data.data.references);
+  if(Array.isArray(refs))list=refs;
+  else if(refs&&typeof refs==='object'){
+    if(Array.isArray(refs.web))list=refs.web;
+    else list=Object.values(refs).find(v=>Array.isArray(v)&&v.length)||[];
+  }
+  list=list.filter(r=>r&&typeof r==='object').slice(0,5);
+  if(!list.length)throw new Error('empty_results:'+Object.keys(data).slice(0,8).join(','));
   const time=new Date().toLocaleString('zh-CN',{hour12:false});
-  const lines=list.map((r,i)=>`${i+1}. ${r.title||''} — ${(r.snippet||'').slice(0,120)}${r.url?`（来源：${r.url.replace(/^https?:\/\//,'').split('/')[0]}）`:''}`);
+  const lines=list.map((r,i)=>{
+    const title=r.title||r.name||r.web_anchor||r.website||'';
+    const raw=r.snippet||r.content||r.summary||r.abstract||r.description||r.text||'';
+    const url=r.url||r.link||'';
+    return `${i+1}. ${title} — ${String(raw).replace(/\s+/g,' ').slice(0,120)}${url?`（来源：${String(url).replace(/^https?:\/\//,'').split('/')[0]}）`:''}`;
+  });
   const box=$('eventInput');
   box.value=(box.value.trim()?box.value.trim()+'\n':'')+`【联网检索 · ${time} · 百度千帆AI搜索】\n`+lines.join('\n');
   box.dispatchEvent(new Event('input',{bubbles:true}));
@@ -1348,14 +1363,14 @@ async function searchWebSafe(silent){
     if(silent)updateWebSearchHint(`已检索 ${n} 条实时信息并填入事件框`);
     return true}
   catch(e){
-    let msg=e.message==='no_key'?'请先在「我的 → 联网搜索（百度千帆）」填写 API Key':(/HTTP 401|403/.test(e.message)?'千帆 API Key 无效或无权访问 AI 搜索，请检查':(/Failed to fetch|NetworkError/.test(e.message)?'请求未能送达代理服务：千帆接口不支持浏览器直连，请检查「我的 → 联网搜索」里的代理地址是否可达（线上默认走主站同源代理；本地预览需运行 search_proxy.py）':('检索失败：'+(e.message==='empty_results'?'未找到相关结果':e.message))));
+    let msg=e.message==='no_key'?'请先在「我的 → 联网搜索（百度千帆）」填写 API Key':(/HTTP 401|403/.test(e.message)?'千帆 API Key 无效或无权访问 AI 搜索，请检查':(/Failed to fetch|NetworkError/.test(e.message)?'请求未能送达代理服务：千帆接口不支持浏览器直连，请检查「我的 → 联网搜索」里的代理地址是否可达（线上默认走主站同源代理；本地预览需运行 search_proxy.py）':('检索失败：'+(e.message.indexOf('empty_results')===0?('接口已响应但无结果（返回字段：'+e.message.replace(/^empty_results:?/,'')+'），可写更简短关键词重试'):e.message))));
     toast(msg);if(!silent)updateWebSearchHint(msg);
     /* 失败原因同步到「我的」状态栏，避免 testQianfan 后卡在「正在测试搜索…」 */
     updateQianfanStatus(msg);
     return false;
   }
 }
-function webSearchQuery(){const port=currentPort||'';const origin=($('originInput')&&$('originInput').value)||'';const event=($('eventInput')&&$('eventInput').value.trim())||'';const parts=['香港',port,'口岸','入境客流','预测',origin?('预测期'+origin+'起7天'):'',event].filter(Boolean);return parts.join(' ')}
+function webSearchQuery(){const port=currentPort||'';const event=($('eventInput')&&$('eventInput').value.trim())||'';/* 去掉上一次自动填入的检索块，避免查询词越滚越长；千帆 content 上限 72 字符 */const clean=event.split('【联网检索')[0].trim().slice(0,30);const parts=['香港',port,'口岸','入境客流','预测',clean].filter(Boolean);return parts.join(' ').slice(0,72)}
 function saveCustomApiToStore(cfg){try{localStorage.setItem('tourismcast_custom_api',JSON.stringify(cfg))}catch(e){}}
 function customApiSummary(cfg){if(cfg.enabled&&cfg.url)return `已启用：${cfg.url}（${cfg.model||'默认模型'}）· Key 仅保存在本机浏览器`;if(cfg.url)return '已保存但未启用。勾选启用后，角色分析将优先使用自定义 API。';return '未配置。启用后，三个角色的分析请求将发送到你的接口（OpenAI 兼容 /chat/completions），失败时自动回退 WorkBuddy 云服务。'}
 function updateCustomApiStatus(msg){const el=$('customApiStatus');if(el)el.textContent=msg}
