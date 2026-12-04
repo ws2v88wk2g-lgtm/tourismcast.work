@@ -1433,8 +1433,10 @@ async function searchWeb(){
 }
 async function searchWebSafe(silent){
   try{const r=await searchWeb();const n=r.n;const via=r.try>1?`（第${r.try}轮·${r.tag}）`:'';
+    /* 成功也要更新按钮下方的提示行：原先只弹 toast，导致检索成功后
+       该行仍写着「需先配置 API Key」，误导用户以为没配置好。 */
+    updateWebSearchHint(`已检索 ${n} 条实时信息并填入事件框${via}`);
     if(!silent)toast(`已检索 ${n} 条实时信息并填入事件框${via}`);
-    if(silent)updateWebSearchHint(`已检索 ${n} 条实时信息并填入事件框${via}`);
     return true}
   catch(e){
     let msg=e.message==='no_key'?'请先在「我的 → 联网搜索（百度千帆）」填写 API Key':(/HTTP 401|403/.test(e.message)?'千帆 API Key 无效或无权访问 AI 搜索，请检查':(/Failed to fetch|NetworkError/.test(e.message)?'请求未能送达代理服务：千帆接口不支持浏览器直连，请检查「我的 → 联网搜索」里的代理地址是否可达（线上默认走主站同源代理；本地预览需运行 search_proxy.py）':('检索失败：'+(e.message.indexOf('empty_results')===0?('三轮检索均无结果（已依次放宽关键词与时间限制）。诊断：'+e.message.replace(/^empty_results:?/,'')):e.message))));
@@ -1471,6 +1473,8 @@ function initMePage(){
   $('saveQianfan').onclick=saveQianfan;
   $('testQianfan').onclick=testQianfan;
   $('webSearchNow').onclick=()=>searchWebSafe(false);
+  /* 初始提示按是否已配置 Key 区分，避免已配置的用户看到「需先配置」 */
+  updateWebSearchHint(getQianfan().key?'已配置千帆 Key，可点击上方按钮立即检索':'需先在「我的 → 联网搜索（百度千帆）」配置 API Key');
   $('clearReports').onclick=()=>{if(!reportRecords().length){toast('暂无历史报告');return}if(confirm('确认清空全部历史报告？')){try{localStorage.removeItem('tourismcast_reports')}catch(e){}renderReportHistory();toast('历史报告已清空')}};
   $('copyEmail').onclick=()=>{const t='3149177717@qq.com';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast('邮箱已复制')).catch(()=>fallbackCopyText(t))}else fallbackCopyText(t)};
   const wsToggle=$('webSearchToggle');if(wsToggle){wsToggle.onchange=()=>{const hint=$('webSearchHint');if(wsToggle.checked&&!getQianfan().key){toast('请先在「我的 → 联网搜索（百度千帆）」填写 API Key');wsToggle.checked=false;if(hint)hint.textContent='需先在「我的 → 联网搜索（百度千帆）」配置 API Key';return}if(hint)hint.textContent=wsToggle.checked?'已开启：运行分析前自动联网检索并注入事件框':'已关闭：仅使用历史数据与手动填写的事件信息'}}
