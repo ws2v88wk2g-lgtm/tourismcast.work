@@ -7,6 +7,7 @@ function corsHeaders(request) {
     origin.startsWith('http://localhost') ||
     origin.startsWith('http://127.0.0.1') ||
     origin === 'https://tourismcast.work' ||
+    origin === 'http://tourismcast.work' ||
     origin.endsWith('.tourismcast.work');
   return {
     'Access-Control-Allow-Origin': allowed ? (origin || '*') : 'https://tourismcast.work',
