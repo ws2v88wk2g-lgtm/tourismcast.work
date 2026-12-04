@@ -7,3 +7,4 @@ _*.py
 _*.js
 _*.png
 package.json
+_test_result.txt
