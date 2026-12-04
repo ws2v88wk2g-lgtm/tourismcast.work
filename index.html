@@ -1370,43 +1370,71 @@ function getQianfan(){try{const c=JSON.parse(localStorage.getItem('tourismcast_q
 function defaultQianfanEndpoint(){const host=(window.location&&window.location.hostname)||'';const isLocal=(host==='127.0.0.1'||host==='localhost'||host==='');/* 线上：主站 Worker 已内置 /v2/ai_search 代理，同源请求免 CORS；proxy.tourismcast.work 无 DNS 记录，已弃用 */return isLocal?'/qianfan-search':((window.location&&window.location.origin)||'https://tourismcast.work')}
 function qianfanEndpoint(){const p=getQianfan().proxy;return (p||defaultQianfanEndpoint()).replace(/\/+$/,'')}
 function updateWebSearchHint(msg){const el=$('webSearchHint');if(el)el.textContent=msg}
-async function searchWeb(){
+/* 单次千帆检索。返回 {list, data, refs}，由调用方决定是否降级重试 */
+async function qianfanSearchOnce(query,recency){
   const cfg=getQianfan();
-  if(!cfg.key)throw new Error('no_key');
-  const query=webSearchQuery();
-  const res=await fetch(qianfanEndpoint()+'/v2/ai_search/web_search',{method:'POST',headers:{'Content-Type':'application/json','X-Qianfan-Key':cfg.key},body:JSON.stringify({messages:[{role:'user',content:query}],search_source:'baidu_search_v2',resource_type_filter:[{type:'web',top_k:8}],query_policy:{enable_rewrite:true},search_recency_filter:'month'})});
+  const body={messages:[{role:'user',content:query}],search_source:'baidu_search_v2',resource_type_filter:[{type:'web',top_k:8}],query_policy:{enable_rewrite:true}};
+  if(recency)body.search_recency_filter=recency;
+  const res=await fetch(qianfanEndpoint()+'/v2/ai_search/web_search',{method:'POST',headers:{'Content-Type':'application/json','X-Qianfan-Key':cfg.key},body:JSON.stringify(body)});
   if(!res.ok)throw new Error('HTTP '+res.status);
   const data=await res.json();
   if(data.code&&String(data.code)!=='0')throw new Error(data.message||data.msg||('code '+data.code));
   /* 百度千帆 /v2/ai_search/web_search 的返回字段是 references（不是 results）。
-     references 可能是数组，也可能是 {web:[...], video:[...]} 分组对象，这里全部兼容。 */
+     references 可能是数组，也可能是 {web:[...], video:[...]} 分组对象。
+     分组时不能只看 web —— web 可能为空而 video/news 有内容，所以取第一个非空数组。 */
   let list=[];
   const refs=data.references||data.results||(data.data&&data.data.references);
   if(Array.isArray(refs))list=refs;
   else if(refs&&typeof refs==='object'){
-    if(Array.isArray(refs.web))list=refs.web;
-    else list=Object.values(refs).find(v=>Array.isArray(v)&&v.length)||[];
+    const arrs=Object.values(refs).filter(v=>Array.isArray(v));
+    list=arrs.find(v=>v.length)||[];
   }
   list=list.filter(r=>r&&typeof r==='object').slice(0,5);
-  if(!list.length)throw new Error('empty_results:'+Object.keys(data).slice(0,8).join(','));
-  const time=new Date().toLocaleString('zh-CN',{hour12:false});
-  const lines=list.map((r,i)=>{
-    const title=r.title||r.name||r.web_anchor||r.website||'';
-    const raw=r.snippet||r.content||r.summary||r.abstract||r.description||r.text||'';
-    const url=r.url||r.link||'';
-    return `${i+1}. ${title} — ${String(raw).replace(/\s+/g,' ').slice(0,120)}${url?`（来源：${String(url).replace(/^https?:\/\//,'').split('/')[0]}）`:''}`;
-  });
-  const box=$('eventInput');
-  box.value=(box.value.trim()?box.value.trim()+'\n':'')+`【联网检索 · ${time} · 百度千帆AI搜索】\n`+lines.join('\n');
-  box.dispatchEvent(new Event('input',{bubbles:true}));
-  return list.length;
+  return {list:list,data:data,refs:refs};
+}
+/* 空结果时把 references 的真实结构说清楚，否则只看到顶层字段名无法定位 */
+function refsDiag(refs,data){
+  const t=Array.isArray(refs)?'array('+refs.length+')':(refs===null?'null':typeof refs);
+  const keys=(refs&&typeof refs==='object'&&!Array.isArray(refs))?Object.keys(refs).join(','):'';
+  let sample='';try{sample=JSON.stringify(refs).slice(0,240)}catch(e){sample='[无法序列化]'}
+  return 'refs='+t+(keys?' keys='+keys:'')+' 顶层='+Object.keys(data).slice(0,8).join(',')+' 样本='+sample;
+}
+async function searchWeb(){
+  const cfg=getQianfan();
+  if(!cfg.key)throw new Error('no_key');
+  const port=currentPort||'';
+  const full=webSearchQuery();
+  /* 第 1 轮用完整查询 + 近一月；仍无结果则降级：缩短关键词并去掉时间限制。
+     口岸客流属于长尾词，叠加 recency 过滤后极易检索为空。 */
+  const short=['香港',port,'口岸','入境客流'].filter(Boolean).join(' ');
+  const tries=[{q:full,r:'month'},{q:short,r:''}];
+  const diags=[];
+  for(let i=0;i<tries.length;i++){
+    const t=tries[i];
+    const r=await qianfanSearchOnce(t.q,t.r);
+    if(r.list.length){
+      const time=new Date().toLocaleString('zh-CN',{hour12:false});
+      const lines=r.list.map((x,i)=>{
+        const title=x.title||x.name||x.web_anchor||x.website||'';
+        const raw=x.snippet||x.content||x.summary||x.abstract||x.description||x.text||'';
+        const url=x.url||x.link||'';
+        return `${i+1}. ${title} — ${String(raw).replace(/\s+/g,' ').slice(0,120)}${url?`（来源：${String(url).replace(/^https?:\/\//,'').split('/')[0]}）`:''}`;
+      });
+      const box=$('eventInput');
+      box.value=(box.value.trim()?box.value.trim()+'\n':'')+`【联网检索 · ${time} · 百度千帆AI搜索】\n`+lines.join('\n');
+      box.dispatchEvent(new Event('input',{bubbles:true}));
+      return r.list.length;
+    }
+    diags.push('「'+t.q+'」'+(t.r?('+'+t.r):'无时间限制')+' → '+refsDiag(r.refs,r.data));
+  }
+  throw new Error('empty_results:'+diags.join(' ‖ '));
 }
 async function searchWebSafe(silent){
   try{const n=await searchWeb();if(!silent)toast(`已检索 ${n} 条实时信息并填入事件框`);
     if(silent)updateWebSearchHint(`已检索 ${n} 条实时信息并填入事件框`);
     return true}
   catch(e){
-    let msg=e.message==='no_key'?'请先在「我的 → 联网搜索（百度千帆）」填写 API Key':(/HTTP 401|403/.test(e.message)?'千帆 API Key 无效或无权访问 AI 搜索，请检查':(/Failed to fetch|NetworkError/.test(e.message)?'请求未能送达代理服务：千帆接口不支持浏览器直连，请检查「我的 → 联网搜索」里的代理地址是否可达（线上默认走主站同源代理；本地预览需运行 search_proxy.py）':('检索失败：'+(e.message.indexOf('empty_results')===0?('接口已响应但无结果（返回字段：'+e.message.replace(/^empty_results:?/,'')+'），可写更简短关键词重试'):e.message))));
+    let msg=e.message==='no_key'?'请先在「我的 → 联网搜索（百度千帆）」填写 API Key':(/HTTP 401|403/.test(e.message)?'千帆 API Key 无效或无权访问 AI 搜索，请检查':(/Failed to fetch|NetworkError/.test(e.message)?'请求未能送达代理服务：千帆接口不支持浏览器直连，请检查「我的 → 联网搜索」里的代理地址是否可达（线上默认走主站同源代理；本地预览需运行 search_proxy.py）':('检索失败：'+(e.message.indexOf('empty_results')===0?('两轮检索均无结果（含缩短关键词+取消时间限制）。诊断：'+e.message.replace(/^empty_results:?/,'')):e.message))));
     toast(msg);if(!silent)updateWebSearchHint(msg);
     /* 失败原因同步到「我的」状态栏，避免 testQianfan 后卡在「正在测试搜索…」 */
     updateQianfanStatus(msg);
