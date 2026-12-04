@@ -1373,7 +1373,7 @@ function updateWebSearchHint(msg){const el=$('webSearchHint');if(el)el.textConte
 /* 单次千帆检索。返回 {list, data, refs}，由调用方决定是否降级重试 */
 async function qianfanSearchOnce(query,recency){
   const cfg=getQianfan();
-  const body={messages:[{role:'user',content:query}],search_source:'baidu_search_v2',resource_type_filter:[{type:'web',top_k:8}],query_policy:{enable_rewrite:true}};
+  const body={messages:[{role:'user',content:query}],search_source:'baidu_search_v2',resource_type_filter:[{type:'web',top_k:10}],query_policy:{enable_rewrite:true}};
   if(recency)body.search_recency_filter=recency;
   const res=await fetch(qianfanEndpoint()+'/v2/ai_search/web_search',{method:'POST',headers:{'Content-Type':'application/json','X-Qianfan-Key':cfg.key},body:JSON.stringify(body)});
   if(!res.ok)throw new Error('HTTP '+res.status);
@@ -1389,7 +1389,8 @@ async function qianfanSearchOnce(query,recency){
     const arrs=Object.values(refs).filter(v=>Array.isArray(v));
     list=arrs.find(v=>v.length)||[];
   }
-  list=list.filter(r=>r&&typeof r==='object').slice(0,5);
+  /* 取前 10 条；每条按「序号. 标题 — 摘要(截取120字)（来源：域名）」拼接成文本块 */
+  list=list.filter(r=>r&&typeof r==='object').slice(0,10);
   return {list:list,data:data,refs:refs};
 }
 /* 空结果时把 references 的真实结构说清楚，否则只看到顶层字段名无法定位 */
@@ -1416,12 +1417,16 @@ async function searchWeb(){
     const r=await qianfanSearchOnce(t.q,t.r);
     if(r.list.length){
       const time=new Date().toLocaleString('zh-CN',{hour12:false});
+      /* 每条截取摘要前 SNIPPET_LEN 字（超出补省略号），再按「序号. 标题 — 摘要（来源：域名）」拼接 */
+      const SNIPPET_LEN=120;
       const lines=r.list.map((x,i)=>{
         const title=x.title||x.name||x.web_anchor||x.website||'';
-        const raw=x.snippet||x.content||x.summary||x.abstract||x.description||x.text||'';
+        const raw=String(x.snippet||x.content||x.summary||x.abstract||x.description||x.text||'').replace(/\s+/g,' ').trim();
+        const snippet=raw.length>SNIPPET_LEN?raw.slice(0,SNIPPET_LEN)+'…':raw;
         const url=x.url||x.link||'';
-        return `${i+1}. ${title} — ${String(raw).replace(/\s+/g,' ').slice(0,120)}${url?`（来源：${String(url).replace(/^https?:\/\//,'').split('/')[0]}）`:''}`;
-      });
+        const src=url?`（来源：${String(url).replace(/^https?:\/\//,'').split('/')[0]}）`:'';
+        return `${i+1}. ${title} — ${snippet}${src}`;
+      }).filter(s=>s.replace(/^\d+\.\s*—\s*/,'').trim());
       const box=$('eventInput');
       box.value=(box.value.trim()?box.value.trim()+'\n':'')+`【联网检索 · ${time} · 百度千帆AI搜索】\n`+lines.join('\n');
       box.dispatchEvent(new Event('input',{bubbles:true}));
