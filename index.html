@@ -1404,10 +1404,12 @@ async function searchWeb(){
   if(!cfg.key)throw new Error('no_key');
   const port=currentPort||'';
   const full=webSearchQuery();
-  /* 第 1 轮用完整查询 + 近一月；仍无结果则降级：缩短关键词并去掉时间限制。
-     口岸客流属于长尾词，叠加 recency 过滤后极易检索为空。 */
+  /* 口岸客流属长尾词，「预测」这类词检索价值低，叠加 recency 过滤后极易返回空。
+     实测：完整关键词 + 近一月 → 空；去掉「预测」的短关键词即可命中。
+     故第 1 轮直接用短关键词并保留近一月（时效性对预测更有用），
+     失败再依次放宽时间限制、回退完整关键词。 */
   const short=['香港',port,'口岸','入境客流'].filter(Boolean).join(' ');
-  const tries=[{q:full,r:'month'},{q:short,r:''}];
+  const tries=[{q:short,r:'month',tag:'短关键词+近一月'},{q:short,r:'',tag:'短关键词+不限时间'},{q:full,r:'',tag:'完整关键词+不限时间'}];
   const diags=[];
   for(let i=0;i<tries.length;i++){
     const t=tries[i];
@@ -1423,18 +1425,19 @@ async function searchWeb(){
       const box=$('eventInput');
       box.value=(box.value.trim()?box.value.trim()+'\n':'')+`【联网检索 · ${time} · 百度千帆AI搜索】\n`+lines.join('\n');
       box.dispatchEvent(new Event('input',{bubbles:true}));
-      return r.list.length;
+      return {n:r.list.length,try:i+1,tag:t.tag};
     }
-    diags.push('「'+t.q+'」'+(t.r?('+'+t.r):'无时间限制')+' → '+refsDiag(r.refs,r.data));
+    diags.push('第'+(i+1)+'轮「'+t.q+'」'+(t.r?('+'+t.r):'不限时间')+' → '+refsDiag(r.refs,r.data));
   }
   throw new Error('empty_results:'+diags.join(' ‖ '));
 }
 async function searchWebSafe(silent){
-  try{const n=await searchWeb();if(!silent)toast(`已检索 ${n} 条实时信息并填入事件框`);
-    if(silent)updateWebSearchHint(`已检索 ${n} 条实时信息并填入事件框`);
+  try{const r=await searchWeb();const n=r.n;const via=r.try>1?`（第${r.try}轮·${r.tag}）`:'';
+    if(!silent)toast(`已检索 ${n} 条实时信息并填入事件框${via}`);
+    if(silent)updateWebSearchHint(`已检索 ${n} 条实时信息并填入事件框${via}`);
     return true}
   catch(e){
-    let msg=e.message==='no_key'?'请先在「我的 → 联网搜索（百度千帆）」填写 API Key':(/HTTP 401|403/.test(e.message)?'千帆 API Key 无效或无权访问 AI 搜索，请检查':(/Failed to fetch|NetworkError/.test(e.message)?'请求未能送达代理服务：千帆接口不支持浏览器直连，请检查「我的 → 联网搜索」里的代理地址是否可达（线上默认走主站同源代理；本地预览需运行 search_proxy.py）':('检索失败：'+(e.message.indexOf('empty_results')===0?('两轮检索均无结果（含缩短关键词+取消时间限制）。诊断：'+e.message.replace(/^empty_results:?/,'')):e.message))));
+    let msg=e.message==='no_key'?'请先在「我的 → 联网搜索（百度千帆）」填写 API Key':(/HTTP 401|403/.test(e.message)?'千帆 API Key 无效或无权访问 AI 搜索，请检查':(/Failed to fetch|NetworkError/.test(e.message)?'请求未能送达代理服务：千帆接口不支持浏览器直连，请检查「我的 → 联网搜索」里的代理地址是否可达（线上默认走主站同源代理；本地预览需运行 search_proxy.py）':('检索失败：'+(e.message.indexOf('empty_results')===0?('三轮检索均无结果（已依次放宽关键词与时间限制）。诊断：'+e.message.replace(/^empty_results:?/,'')):e.message))));
     toast(msg);if(!silent)updateWebSearchHint(msg);
     /* 失败原因同步到「我的」状态栏，避免 testQianfan 后卡在「正在测试搜索…」 */
     updateQianfanStatus(msg);
