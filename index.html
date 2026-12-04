@@ -1009,7 +1009,14 @@ function renderRunHistory(){
 function weekdayOf(dateStr){const d=new Date(dateStr+'T00:00:00');return ['周日','周一','周二','周三','周四','周五','周六'][d.getDay()]}
 function buildAIContext(){
   const port=currentPort;
-  const actual=seriesFor(port)||[];
+  /* 严格按生效起点截断：角色只能看到起点之前的历史，绝不能看到窗口内的实际值。
+     否则选历史起点做回测时，模型等于偷看答案，「AI 校准后比基线准」会是泄漏而非能力。
+     口径与 renderChart / renderActualTable 一致（都是 date < eo.used）。 */
+  const eo=effectiveOrigin(port);
+  const all=seriesFor(port)||[];
+  /* 导入数据集的基线由 importSeasonValue 按同星期历史均值生成，不依赖所选起点，
+     因此不做截断，避免手输日期把历史样本切掉。 */
+  const actual=(port==='__imported__'&&importedDataset)?all:(eo&&eo.used?all.filter(x=>x.date<eo.used):all);
   const base=baselineSeries(port);
   const recent=actual.slice(-14).map(x=>({date:x.date,weekday:weekdayOf(x.date),value:Math.round(x.value)}));
   const prev=actual.slice(-28,-14).map(x=>({date:x.date,weekday:weekdayOf(x.date),value:Math.round(x.value)}));
