@@ -783,7 +783,7 @@ function calibratedSeries(port){
   return out;
 }
 function calibratedTotal(port){return calibratedSeries(port).reduce((s,x)=>s+x.value,0)}
-function updateAll(){const port=currentPort;const actual=seriesFor(port);if(!actual||!actual.length)return;const eo=effectiveOrigin(port);const noData=!!eo.noData;const baseSeries=baselineSeries(port);const hasBase=baseSeries.length>0;if($('heroBaseline'))$('heroBaseline').textContent=hasBase?fmt(baselineTotal(port)):'—';$('kpiBaseline').textContent=hasBase?fmt(baselineTotal(port)):'—';if($('kpiCalibrated'))$('kpiCalibrated').textContent=hasBase?fmt(calibratedTotal(port)):'—';const actualHist=actual.filter(x=>x.date<eo.used);const a7=actualHist.slice(-7);$('kpiActual').textContent=a7.length?fmt(a7.reduce((s,x)=>s+x.value,0)):'—';$('kpiWape').textContent=mapeFor(port).toFixed(2)+'%';$('dataSubtitle').textContent=port==='__imported__'?importedDataset.name+'（用户导入）':port;const note=$('dataSourceNote');if(note)note.textContent=port==='__imported__'?`数据来源：用户导入「${importedDataset.name}」，共 ${importedDataset.rows.length} 条记录，时间范围 ${importedDataset.rows[0].date} 至 ${importedDataset.rows[importedDataset.rows.length-1].date}。基线为本地同星期历史均值，回测 MAPE ${importedMape().toFixed(2)}%。`:'数据来源：香港入境事务处「每日出入境人次统计数字」。口径为各管制站“入境 / 总计”，包含香港居民、内地访客和其他访客。官网注明临时数字仅供参考。基线模型在 2021-01-01 起的完整序列上训练（按口岸运营起点截断）。';const imp=port==='__imported__'&&importedDataset;const set=(id,text)=>{const el=$(id);if(el)el.textContent=text};set('kpiBaselineNote',noData?NO_ORIGIN_DATA:(imp?'本地同星期历史均值 · 7日预测':((baselineStrategyLabel(port)||'Prophet 锚定融合')+' · '+(baselineComposition(port)?`${baselineComposition(port).weightProphet}%Prophet + ${baselineComposition(port).weightEnsemble}%融合`:'六模型加权融合'))));set('kpiActualLabel',imp?'近7日实际合计':'近7日实际入境合计');set('kpiActualNote',imp?`用户导入 · ${a7.length}日合计`:(a7.length?`${a7[0].date} 起 7 日 · 官网数据`:'所选起点之前无实际值'));set('kpiWapeNote',imp?'导入数据回测 · 越低越好':((modelBacktestInfo()&&modelBacktestInfo().nOrigins)||47)+'个滚动预测起点 · 越低越好');set('chartSubtitle',noData?`${NO_ORIGIN_DATA} · 所选起点 ${eo.requested} 超出可用预测范围（最新可用起点 ${forecastOrigin(port)}）`:(imp?`${importedDataset.name} · 橙色虚线为末日起未来7日季节性基线预测，绿色实线为校准后预测`:`真实日度数据 · 实际值截至 ${eo.used} 前 · 橙色虚线为 ${eo.used} 起未来7日基线预测${eo.exact?'':'（已对齐到最近回测起点）'}，绿色实线为校准后预测`));set('heroNote',noData?`${NO_ORIGIN_DATA} · 请选择 ${forecastOrigin(port)} 或更早的起点`:(imp?`当前数据源：用户导入「${importedDataset.name}」· ${importedDataset.rows.length} 条记录 · 橙色虚线为未来7日季节性基线`:`数据截至 2026-12-02 · 预测覆盖 ${eo.used} 起未来 7 天 · 动态读取 WorkBuddy 全部可用模型`));renderChart();renderActualTable();renderBaselineSection();renderRoleSummary();updateRoleOutputs();updateCalibration();updateReport()}
+function updateAll(){const port=currentPort;const actual=seriesFor(port);if(!actual||!actual.length)return;const eo=effectiveOrigin(port);const noData=!!eo.noData;const baseSeries=baselineSeries(port);const hasBase=baseSeries.length>0;if($('heroBaseline'))$('heroBaseline').textContent=hasBase?fmt(baselineTotal(port)):'—';$('kpiBaseline').textContent=hasBase?fmt(baselineTotal(port)):'—';if($('kpiCalibrated'))$('kpiCalibrated').textContent=hasBase?fmt(calibratedTotal(port)):'—';const actualHist=actual.filter(x=>x.date<eo.used);const a7=actualHist.slice(-7);$('kpiActual').textContent=a7.length?fmt(a7.reduce((s,x)=>s+x.value,0)):'—';$('kpiWape').textContent=mapeFor(port).toFixed(2)+'%';$('dataSubtitle').textContent=port==='__imported__'?importedDataset.name+'（用户导入）':port;const note=$('dataSourceNote');if(note)note.textContent=port==='__imported__'?`数据来源：用户导入「${importedDataset.name}」，共 ${importedDataset.rows.length} 条记录，时间范围 ${importedDataset.rows[0].date} 至 ${importedDataset.rows[importedDataset.rows.length-1].date}。基线为本地同星期历史均值，回测 MAPE ${importedMape().toFixed(2)}%。`:'数据来源：香港入境事务处「每日出入境人次统计数字」。口径为各管制站“入境 / 总计”，包含香港居民、内地访客和其他访客。官网注明临时数字仅供参考。基线模型在 2021-01-01 起的完整序列上训练（按口岸运营起点截断）。';const imp=port==='__imported__'&&importedDataset;const set=(id,text)=>{const el=$(id);if(el)el.textContent=text};set('kpiBaselineNote',noData?NO_ORIGIN_DATA:(imp?'本地同星期历史均值 · 7日预测':((baselineStrategyLabel(port)||'Prophet 锚定融合')+' · '+(baselineComposition(port)?`${baselineComposition(port).weightProphet}%Prophet + ${baselineComposition(port).weightEnsemble}%融合`:'六模型加权融合'))));set('kpiActualLabel',imp?'近7日实际合计':'近7日实际入境合计');set('kpiActualNote',imp?`用户导入 · ${a7.length}日合计`:(a7.length?`${a7[0].date} 起 7 日 · 官网数据`:'所选起点之前无实际值'));set('kpiWapeNote',imp?'导入数据回测 · 越低越好':((modelBacktestInfo()&&modelBacktestInfo().nOrigins)||47)+'个滚动预测起点 · 越低越好');set('chartSubtitle',noData?`${NO_ORIGIN_DATA} · 所选起点 ${eo.requested} 超出可用预测范围（最新可用起点 ${forecastOrigin(port)}）`:(imp?`${importedDataset.name} · 橙色虚线为末日起未来7日季节性基线预测，绿色实线为校准后预测`:`真实日度数据 · 实际值截至 ${eo.used} 前 · 橙色虚线为 ${eo.used} 起未来7日基线预测${eo.exact?'':'（已对齐到最近回测起点）'}，绿色实线为校准后预测`));set('heroNote',noData?`${NO_ORIGIN_DATA} · 请选择 ${forecastOrigin(port)} 或更早的起点`:(imp?`当前数据源：用户导入「${importedDataset.name}」· ${importedDataset.rows.length} 条记录 · 橙色虚线为未来7日季节性基线`:`数据截至 2026-12-02 · 预测覆盖 ${eo.used} 起未来 7 天 · 动态读取 WorkBuddy 全部可用模型`));renderChart();renderActualTable();renderBaselineSection();renderRoleSummary();updateRoleOutputs();updateCalibration();updateReport();syncBacktestGuard()}
 function renderChart(){const port=currentPort;const eo=effectiveOrigin(port);const pred=baselineSeries(port);/* 拿不到以所选起点开头的真实预测时，只画实际值并明确提示，绝不套用其他起点的旧序列 */if(!pred.length){const hist=seriesFor(port).slice(-60);const W=760,H=300,L=58,R=18,T=18,B=42;const max=Math.max(1,...hist.map(x=>x.value))*1.12;const x=i=>hist.length>1?L+i*(W-L-R)/(hist.length-1):L;const y=v=>H-B-v/max*(H-T-B);let svg=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);svg+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#e5e7eb"/><text x="${L-8}" y="${yy+4}" text-anchor="end" fill="#94a3b8" font-size="10">${Math.round(v/1000)}k</text>`}const pts=hist.map((d,i)=>[x(i),y(d.value)]);if(pts.length)svg+=`<polyline fill="none" stroke="#2457d6" stroke-width="2.5" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;[0,Math.floor(hist.length/3),Math.floor(hist.length*2/3),hist.length-1].forEach(i=>{if(i>=0&&hist[i])svg+=`<text x="${x(i)}" y="${H-16}" text-anchor="middle" fill="#94a3b8" font-size="10">${hist[i].date.slice(5)}</text>`});svg+=`<text x="${(L+W-R)/2}" y="${(T+H-B)/2}" text-anchor="middle" fill="#b45309" font-size="15" font-weight="600">${NO_ORIGIN_DATA}</text><text x="${(L+W-R)/2}" y="${(T+H-B)/2+22}" text-anchor="middle" fill="#94a3b8" font-size="11">所选起点 ${eo.requested} 超出可用预测范围 · 最新可用起点 ${forecastOrigin(port)}</text>`;svg+='</svg>';$('chart').innerHTML=svg;return}
 const actual=seriesFor(port).filter(x=>x.date<eo.used).slice(-60);const cal=calibratedSeries(port);const all=actual.map(x=>x.date).concat(pred.map(x=>x.date));const uniq=[...new Set(all)];const max=Math.max(...actual.map(x=>x.value),...pred.map(x=>x.value),...cal.map(x=>x.value))*1.12;const W=760,H=300,L=58,R=18,T=18,B=42;const x=i=>L+i*(W-L-R)/(uniq.length-1);const y=v=>H-B-v/max*(H-T-B);let svg=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);svg+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#e5e7eb"/><text x="${L-8}" y="${yy+4}" text-anchor="end" fill="#94a3b8" font-size="10">${Math.round(v/1000)}k</text>`}const pts=actual.map((d,i)=>[x(uniq.indexOf(d.date)),y(d.value)]);svg+=`<polyline fill="none" stroke="#2457d6" stroke-width="2.5" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;const ppts=pred.map(d=>[x(uniq.indexOf(d.date)),y(d.value)]);svg+=`<polyline fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 5" points="${ppts.map(p=>p.join(',')).join(' ')}"/>`;ppts.forEach(p=>svg+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#d97706"/>`);const cpts=cal.map(d=>[x(uniq.indexOf(d.date)),y(d.value)]);if(cpts.length)svg+=`<polyline fill="none" stroke="#0f9d8b" stroke-width="2.5" points="${cpts.map(p=>p.join(',')).join(' ')}"/>`;cpts.forEach(p=>svg+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#0f9d8b" stroke="#fff" stroke-width="1.5"/>`);[0,Math.floor(uniq.length/3),Math.floor(uniq.length*2/3),uniq.length-1].forEach(i=>svg+=`<text x="${x(i)}" y="${H-16}" text-anchor="middle" fill="#94a3b8" font-size="10">${uniq[i].slice(5)}</text>`);svg+='</svg>';$('chart').innerHTML=svg}
 function renderActualTable(){const eo=effectiveOrigin(currentPort);const a=seriesFor(currentPort).filter(x=>x.date<eo.used).slice(-14);$('actualTable').innerHTML=a.map((x,i)=>{const diff=i?x.value-a[i-1].value:0;const cls=diff>=0?'good':'warn';return `<tr><td>${x.date}</td><td class="num">${fmt(x.value)}</td><td class="num ${cls}">${i?(diff>=0?'+':'')+fmt(diff):'—'}</td></tr>`}).join('')}
@@ -1373,6 +1373,51 @@ function renderRechargeLog(){const box=$('rechargeLog');if(!box)return;const log
 function doRecharge(){const p=TOKEN_PACKAGES[selectedPkg];setTokens(getTokens()+p.tokens);const log=rechargeLogEntries();log.push({price:p.price,tokens:p.tokens,time:new Date().toLocaleString('zh-CN')});try{localStorage.setItem('tourismcast_recharge_log',JSON.stringify(log.slice(-20)))}catch(e){}renderTokenBalance();renderRechargeLog();toast(`充值成功（模拟）：+${p.tokens.toLocaleString('zh-CN')} Token`)}
 function getCustomApi(){try{const c=JSON.parse(localStorage.getItem('tourismcast_custom_api')||'null');return c&&typeof c==='object'?{url:(c.url||'').trim(),key:(c.key||'').trim(),model:(c.model||'').trim(),enabled:!!c.enabled}:{url:'',key:'',model:'',enabled:false}}catch(e){return {url:'',key:'',model:'',enabled:false}}}
 function webSearchEnabled(){const el=$('webSearchToggle');return !!(el&&el.checked&&getQianfan().key)}
+/* ───────── 回测模式：按起点锚定检索（防泄漏） ─────────
+   联网检索默认拿的是「今天」的新闻。选历史起点做回测时注入这些内容，
+   等于把窗口内的未来信息直接喂给角色——比 recent14 泄漏更严重，
+   因为新闻会明确写出节假日安排、口岸通关调整等结果性信息。
+   判定口径：生效起点早于该口岸的最新预测起点即为回测模式。 */
+function isBacktestMode(port){
+  const p=port||currentPort;
+  if(p==='__imported__'&&importedDataset)return false;
+  const eo=effectiveOrigin(p);
+  const fOrigin=forecastOrigin(p);
+  return !eo.future&&eo.used&&eo.used<fOrigin;
+}
+/* 回测模式下的检索口径说明。返回空串表示非回测模式（按当下检索）。 */
+function webSearchBlockReason(port){
+  if(!isBacktestMode(port))return '';
+  const eo=effectiveOrigin(port||currentPort);
+  return `回测模式：检索已锚定到起点 ${eo.used} 所在的时段，起点之后发布的新闻会被自动剔除。`;
+}
+/* 事件框里若残留「当下检索」结果块，提示用户清理（不自动删，避免误伤手写内容） */
+function eventBoxLeakHint(port){
+  if(!isBacktestMode(port))return '';
+  const box=$('eventInput');
+  const v=box?(box.value||''):'';
+  if(/【联网检索/.test(v)&&!/锚定起点/.test(v))return '事件框内含未锚定起点的「联网检索」结果块，回测模式下这些内容可能属于未来信息，建议清空后重新检索。';
+  return '';
+}
+function guardBacktestLeak(port){
+  const p=port||currentPort;
+  const reason=webSearchBlockReason(p);
+  if(!reason)return {ok:true,reason:'',hint:''};
+  return {ok:true,reason:reason,hint:eventBoxLeakHint(p)};
+}
+/* 切换起点/口岸后同步提示：回测模式下说明检索口径已切换，不禁用开关 */
+function syncBacktestGuard(){
+  const reason=webSearchBlockReason();
+  const toggle=$('webSearchToggle');
+  const now=$('webSearchNow');
+  if(toggle)toggle.disabled=false;
+  if(now)now.disabled=false;
+  if(reason&&getQianfan().key)updateWebSearchHint(reason);
+  const box=$('eventInput');
+  if(box)box.placeholder=isBacktestMode()
+    ?'回测模式：请只填起点之前已发生的事件。联网检索会自动锚定到起点时段并剔除起点后的新闻。'
+    :'例如：大型会展、新航线、交通管制、极端天气……';
+}
 function getQianfan(){try{const c=JSON.parse(localStorage.getItem('tourismcast_qianfan')||'null');return c&&typeof c==='object'?{key:(c.key||'').trim().replace(/^Bearer\s+/i,''),proxy:(c.proxy||'').trim()}:{key:'',proxy:''}}catch(e){return{key:'',proxy:''}}}
 function defaultQianfanEndpoint(){const host=(window.location&&window.location.hostname)||'';const isLocal=(host==='127.0.0.1'||host==='localhost'||host==='');/* 线上：主站 Worker 已内置 /v2/ai_search 代理，同源请求免 CORS；proxy.tourismcast.work 无 DNS 记录，已弃用 */return isLocal?'/qianfan-search':((window.location&&window.location.origin)||'https://tourismcast.work')}
 function qianfanEndpoint(){const p=getQianfan().proxy;return (p||defaultQianfanEndpoint()).replace(/\/+$/,'')}
@@ -1418,8 +1463,21 @@ async function searchWeb(){
      故改为「按需补轮次」：每轮结果去重合并，数量够了就停，不够再放宽条件补一轮，
      既保证条数又不浪费千帆额度（每月仅 1500 次）。 */
   const TARGET=10;
-  const short=['香港',port,'口岸','入境客流'].filter(Boolean).join(' ');
-  const tries=[{q:short,r:'month',tag:'短关键词+近一月'},{q:short,r:'',tag:'短关键词+不限时间'},{q:full,r:'',tag:'完整关键词+不限时间'}];
+  /* 回测模式：起点在历史，recency 是相对「现在」的窗口，对历史起点无意义，
+     且会把结果限制在近一月、反而拿不到起点当时的报道。故回测模式一律不限时间，
+     改由查询词里的年月锚定 + 返回 date 过滤来定位时段。 */
+  const backtest=isBacktestMode(port);
+  const ym=originYearMonth(port);
+  const short=['香港',port,'口岸',ym,'入境客流'].filter(Boolean).join(' ');
+  const shortNoYm=['香港',port,'口岸','入境客流'].filter(Boolean).join(' ');
+  const tries=backtest
+    ?[{q:short,r:'',tag:'起点年月锚定+不限时间'},{q:shortNoYm,r:'',tag:'无年月+不限时间'},{q:full,r:'',tag:'完整关键词+不限时间'}]
+    :[{q:shortNoYm,r:'month',tag:'短关键词+近一月'},{q:shortNoYm,r:'',tag:'短关键词+不限时间'},{q:full,r:'',tag:'完整关键词+不限时间'}];
+  /* 起点日期过滤：回测模式下剔除 date 晚于生效起点的新闻——这些属于窗口内的未来信息。
+     日期解析不出的条目在回测模式下保守丢弃，避免无法确认时效的内容混进去。 */
+  const eo=backtest?effectiveOrigin(port):null;
+  const originDay=eo&&eo.used?eo.used:'';
+  let droppedFuture=0,droppedUnknown=0;
   const diags=[],seen=new Set(),merged=[];
   let used=0;
   for(let i=0;i<tries.length&&merged.length<TARGET;i++){
@@ -1429,10 +1487,18 @@ async function searchWeb(){
     if(!r.list.length){diags.push('第'+(i+1)+'轮「'+t.q+'」'+(t.r?('+'+t.r):'不限时间')+' → '+refsDiag(r.refs,r.data));continue}
     for(const x of r.list){
       if(merged.length>=TARGET)break;
-      /* 同一新闻在不同查询下会重复出现，按 url（无 url 时按标题）去重 */
+      /* 同一新闻在不同查询下会重复出现，按 url（无 url 时按标题）去重。
+         判重必须先于日期过滤：否则同一 url 在多轮里会被重复计入剔除条数，提示行虚高。 */
       const key=String(x.url||x.link||x.title||x.name||'').trim();
       if(!key||seen.has(key))continue;
-      seen.add(key);merged.push(x);
+      seen.add(key);
+      /* 回测模式：按 references[].date 剔除起点之后的新闻 */
+      if(backtest&&originDay){
+        const d=parseRefDate(x.date||x.publish_time||x.pub_time||x.time);
+        if(!d){droppedUnknown++;continue}
+        if(d>originDay){droppedFuture++;continue}
+      }
+      merged.push(x);
     }
     if(merged.length<TARGET&&i<tries.length-1)diags.push('第'+(i+1)+'轮仅得 '+merged.length+' 条，继续放宽补轮');
   }
@@ -1445,23 +1511,34 @@ async function searchWeb(){
     const raw=String(x.snippet||x.content||x.summary||x.abstract||x.description||x.text||'').replace(/\s+/g,' ').trim();
     const snippet=raw.length>SNIPPET_LEN?raw.slice(0,SNIPPET_LEN)+'…':raw;
     const url=x.url||x.link||'';
+    const d=parseRefDate(x.date||x.publish_time||x.pub_time||x.time);
     const src=url?`（来源：${String(url).replace(/^https?:\/\//,'').split('/')[0]}）`:'';
-    return `${i+1}. ${title} — ${snippet}${src}`;
-  }).filter(s=>s.replace(/^\d+\.\s*—\s*/,'').trim());
+    /* 回测模式下带上发布日期，便于核对该条确实早于起点 */
+    const dtag=(backtest&&d)?`[${d}] `:'';
+    return `${i+1}. ${dtag}${title} — ${snippet}${src}`;
+  }).filter(s=>s.replace(/^\d+\.\s*(\[[\d-]+\]\s*)?—\s*/,'').trim());
   const box=$('eventInput');
-  box.value=(box.value.trim()?box.value.trim()+'\n':'')+`【联网检索 · ${time} · 百度千帆AI搜索】\n`+lines.join('\n');
+  /* 回测模式在标题行写明锚定起点与过滤条数，报告里可追溯 */
+  const anchor=backtest?` · 锚定起点 ${originDay}${ym?('（'+ym+'）'):''}`:'';
+  const filt=(backtest&&(droppedFuture||droppedUnknown))?` · 已剔除起点后 ${droppedFuture} 条、日期未知 ${droppedUnknown} 条`:'';
+  box.value=(box.value.trim()?box.value.trim()+'\n':'')+`【联网检索 · ${time} · 百度千帆AI搜索${anchor}${filt}】\n`+lines.join('\n');
   box.dispatchEvent(new Event('input',{bubbles:true}));
-  return {n:lines.length,try:used,tag:tries[used-1].tag,notes:diags};
+  return {n:lines.length,try:used,tag:tries[used-1].tag,notes:diags,backtest:backtest,origin:originDay,droppedFuture:droppedFuture,droppedUnknown:droppedUnknown};
 }
 async function searchWebSafe(silent){
+  /* 回测模式不再拦截，改为按起点锚定检索 + 剔除起点后新闻（见 searchWeb）。
+     这里只在提示行说明当前口径，避免用户以为还在检索当下新闻。 */
+  const anchorNote=webSearchBlockReason();
+  if(anchorNote)updateWebSearchHint(anchorNote);
   try{const r=await searchWeb();const n=r.n;
     /* 用了多轮补齐时，把每轮情况一并写进提示，便于判断条数为何不足 */
     const via=r.try>1?`（补齐至第${r.try}轮·${r.tag}）`:'';
     const note=(r.notes&&r.notes.length)?`｜${r.notes.join('；')}`:'';
     /* 成功也要更新按钮下方的提示行：原先只弹 toast，导致检索成功后
        该行仍写着「需先配置 API Key」，误导用户以为没配置好。 */
-    updateWebSearchHint(`已检索 ${n} 条实时信息并填入事件框${via}${note}`);
-    if(!silent)toast(`已检索 ${n} 条实时信息并填入事件框${via}`);
+    const anchor=r.backtest?`｜锚定起点 ${r.origin}`+(r.droppedFuture?`，剔除起点后 ${r.droppedFuture} 条`:''):'';
+    updateWebSearchHint(`已检索 ${n} 条${r.backtest?'起点时段':'实时'}信息并填入事件框${via}${note}${anchor}`);
+    if(!silent)toast(`已检索 ${n} 条${r.backtest?'起点时段':'实时'}信息并填入事件框${via}`);
     return true}
   catch(e){
     let msg=e.message==='no_key'?'请先在「我的 → 联网搜索（百度千帆）」填写 API Key':(/HTTP 401|403/.test(e.message)?'千帆 API Key 无效或无权访问 AI 搜索，请检查':(/Failed to fetch|NetworkError/.test(e.message)?'请求未能送达代理服务：千帆接口不支持浏览器直连，请检查「我的 → 联网搜索」里的代理地址是否可达（线上默认走主站同源代理；本地预览需运行 search_proxy.py）':('检索失败：'+(e.message.indexOf('empty_results')===0?('三轮检索均无结果（已依次放宽关键词与时间限制）。诊断：'+e.message.replace(/^empty_results:?/,'')):e.message))));
@@ -1471,7 +1548,34 @@ async function searchWebSafe(silent){
     return false;
   }
 }
-function webSearchQuery(){const port=currentPort||'';const event=($('eventInput')&&$('eventInput').value.trim())||'';/* 去掉上一次自动填入的检索块，避免查询词越滚越长；千帆 content 上限 72 字符 */const clean=event.split('【联网检索')[0].trim().slice(0,30);const parts=['香港',port,'口岸','入境客流','预测',clean].filter(Boolean);return parts.join(' ').slice(0,72)}
+/* ───────── 按预测起点锚定检索 ─────────
+   千帆 search_recency_filter 只有 week/month/semiyear/year 四个相对当前时间的枚举，
+   无法指定历史区间。故靠两步实现「搜索该起点的新闻」：
+   1) 查询词里写入起点年月，让百度优先返回那个时段的报道；
+   2) 用返回 references[].date 做客户端过滤，剔除起点之后的新闻（防泄漏核心）。 */
+function originYearMonth(port){
+  const p=port||currentPort;
+  if(p==='__imported__'&&importedDataset)return '';
+  /* 只在回测模式锚定年月。未来起点（最新预测起点）本身就是当下，
+     加年月反而会把结果限死在那个月、丢掉更新的报道。 */
+  if(!isBacktestMode(p))return '';
+  const eo=effectiveOrigin(p);
+  if(!eo||!eo.used)return '';
+  const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(eo.used);
+  return m?(m[1]+'年'+Number(m[2])+'月'):'';
+}
+/* 解析 references[].date（百度返回格式可能是 2026-11-02 / 2026/11/02 / 2026年11月2日）。
+   解析不出返回 null —— 调用方按「日期未知」处理。 */
+function parseRefDate(raw){
+  if(!raw)return null;
+  const s=String(raw).trim();
+  let m=/^(\d{4})[-\/年](\d{1,2})[-\/月](\d{1,2})/.exec(s);
+  if(m)return m[1]+'-'+String(m[2]).padStart(2,'0')+'-'+String(m[3]).padStart(2,'0');
+  m=/^(\d{4})[-\/年](\d{1,2})/.exec(s);
+  if(m)return m[1]+'-'+String(m[2]).padStart(2,'0')+'-01';
+  return null;
+}
+function webSearchQuery(){const port=currentPort||'';const event=($('eventInput')&&$('eventInput').value.trim())||'';/* 去掉上一次自动填入的检索块，避免查询词越滚越长；千帆 content 上限 72 字符 */const clean=event.split('【联网检索')[0].trim().slice(0,30);const ym=originYearMonth(port);const parts=['香港',port,'口岸',ym,'入境客流','预测',clean].filter(Boolean);return parts.join(' ').slice(0,72)}
 function saveCustomApiToStore(cfg){try{localStorage.setItem('tourismcast_custom_api',JSON.stringify(cfg))}catch(e){}}
 function customApiSummary(cfg){if(cfg.enabled&&cfg.url)return `已启用：${cfg.url}（${cfg.model||'默认模型'}）· Key 仅保存在本机浏览器`;if(cfg.url)return '已保存但未启用。勾选启用后，角色分析将优先使用自定义 API。';return '未配置。启用后，三个角色的分析请求将发送到你的接口（OpenAI 兼容 /chat/completions），失败时自动回退 WorkBuddy 云服务。'}
 function updateCustomApiStatus(msg){const el=$('customApiStatus');if(el)el.textContent=msg}
