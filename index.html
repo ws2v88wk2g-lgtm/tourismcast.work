@@ -993,10 +993,14 @@ async function searchWeb(){
   return list.length;
 }
 async function searchWebSafe(silent){
-  try{const n=await searchWeb();if(!silent)toast(`已检索 ${n} 条实时信息并填入事件框`);return true}
+  try{const n=await searchWeb();if(!silent)toast(`已检索 ${n} 条实时信息并填入事件框`);
+    if(silent)updateWebSearchHint(`已检索 ${n} 条实时信息并填入事件框`);
+    return true}
   catch(e){
     let msg=e.message==='no_key'?'请先在「我的 → 联网搜索（百度千帆）」填写 API Key':(/HTTP 401|403/.test(e.message)?'千帆 API Key 无效或无权访问 AI 搜索，请检查':(/Failed to fetch|NetworkError/.test(e.message)?'请求未能送达代理服务：千帆接口不支持浏览器直连，请检查「我的 → 联网搜索」里的代理地址是否可达（线上默认走主站同源代理；本地预览需运行 search_proxy.py）':('检索失败：'+(e.message==='empty_results'?'未找到相关结果':e.message))));
     toast(msg);if(!silent)updateWebSearchHint(msg);
+    /* 失败原因同步到「我的」状态栏，避免 testQianfan 后卡在「正在测试搜索…」 */
+    updateQianfanStatus(msg);
     return false;
   }
 }
