@@ -98,6 +98,37 @@ a.btn{display:inline-block;text-decoration:none;line-height:1.25}
 .mc-legend i.other{background:linear-gradient(90deg,#2457d6,#6d5ce8)}
 .mc-sub{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.7}
 @media(max-width:640px){.mc-bar-row{grid-template-columns:96px 1fr 60px;gap:7px}.mc-bar-label{font-size:11px}}
+
+/* ===== 首页路线图与交互增强 · 2026-12-08 ===== */
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.roadmap-step{position:relative;border:1px solid var(--line);border-radius:12px;padding:15px 14px 16px;background:var(--surface2);min-width:0}
+.roadmap-step .step-no{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--primary-soft);color:var(--primary);font-size:11px;font-weight:700;margin-bottom:10px}
+.roadmap-step b{display:block;font-size:14px;margin-bottom:7px}
+.roadmap-step p{margin:0;color:var(--muted);font-size:12px;line-height:1.75;min-height:42px}
+.roadmap-step .btn{margin-top:12px;padding:6px 10px;font-size:12px}
+.case-card{border:1px solid #dbe4f5}
+.case-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.case-grid div{border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--surface2)}
+.case-grid span{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
+.case-grid b{display:block;font-size:13px}
+.case-spark{width:100%;height:90px;display:block;border:1px solid var(--line);border-radius:10px;background:var(--surface2)}
+.case-caption{color:var(--muted);font-size:11px;margin-top:8px}
+.empty-state-v2{padding:28px 22px;text-align:center;border:1px dashed #cbd5e1;border-radius:12px;background:var(--surface2)}
+.empty-state-v2 .empty-icon{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 12px;border-radius:12px;background:var(--primary-soft);color:var(--primary);font-size:20px;font-weight:700}
+.empty-state-v2 b{display:block;font-size:13px;margin-bottom:7px}
+.empty-state-v2 p{margin:0 auto 14px;max-width:420px;color:var(--muted);font-size:12px;line-height:1.8}
+.graph-empty{pointer-events:auto}
+.run-process{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface2)}
+.run-process.hidden{display:none}
+.run-process>.process-label{font-size:11px;color:var(--muted);margin-right:4px}
+.process-step{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font-size:11px;transition:.18s}
+.process-step i{width:7px;height:7px;border-radius:50%;background:#cbd5e1;display:inline-block}
+.process-step.active{border-color:#b9c9ff;background:var(--primary-soft);color:var(--primary)}
+.process-step.active i{background:var(--primary)}
+.process-step.done{border-color:#bde9e1;background:var(--teal-soft);color:var(--teal)}
+.process-step.done i{background:var(--teal)}
+@media(max-width:1000px){.roadmap{grid-template-columns:1fr 1fr}.case-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.roadmap{grid-template-columns:1fr}.case-grid{grid-template-columns:1fr}.roadmap-step p{min-height:0}}
 </style>
 </head>
 <body data-page-node-id="qcPBa67OKSVwaQllgvVpTw">
@@ -126,7 +157,36 @@ a.btn{display:inline-block;text-decoration:none;line-height:1.25}
           <div data-page-node-id="GA9YmND2X52mGXRoltF3cH" class="hero-note" id="heroNote">数据截至 2026-12-02 · 预测基线来自 47 个滚动回测起点 · 动态读取 WorkBuddy 全部可用模型</div>
         </div>
         <div data-page-node-id="M7p5wKkDeSnD9OzaK88jvU" class="home-stats"><div data-page-node-id="1xO0N1DqQ31gUAJPDk68IF" class="home-stat"><b data-page-node-id="6jtRDoLNOyQDt0SoCXG9gn" id="statPorts">6</b><span data-page-node-id="mFElQBZ10PwTtaiJKPwfoF">香港真实口岸数据</span></div><div data-page-node-id="s2KqAscW9uPqqElvvBQW30" class="home-stat"><b data-page-node-id="UXrHBcPM9jHkluI9dj6y5o" id="statDays">2,162</b><span data-page-node-id="yQfqKdEXwpAvC82uJR81H7" id="statDaysLabel">每口岸原始观测天数</span></div><div data-page-node-id="jIAgGC0K0v1cRlYMfqs9ef" class="home-stat"><b data-page-node-id="OfpvCmvIYy9JEcY2L6dVT6" id="statMape">10.83%</b><span data-page-node-id="6rDBBPzKmuofxuSM2j9mjm" id="statMapeLabel">站点底座宏平均 MAPE</span></div><div data-page-node-id="C0geaOhwgSZrLn1RlX7aZb" class="home-stat"><b data-page-node-id="4FysgRkv1pVRHU0bP4JkQu" id="statOrigins">47</b><span data-page-node-id="z6EWmAetSCE6UJACisbY1l">滚动回测预测起点</span></div></div>
-        <div data-page-node-id="HMT1FLCaTmg06dKJipK4B1" class="card home-intro"><div data-page-node-id="VQZrf6ZiQPinH4nHA50BJ0" class="card-body"><div data-page-node-id="qlp9NeaffusFFxOTexX6E4" class="card-title">一个可解释、可复现的通用决策研究平台</div><p data-page-node-id="n1bbdK0wAjeW8c4aOPUTM9">可以从香港六口岸真实入境数据出发，也可以导入自己的时间序列；建立可回测的统计预测基线，并通过可编辑的协作流程观察人机决策过程。平台区分历史回测与假设情景，保留数据来源、模型配置和人工校准记录。</p><div data-page-node-id="BlD1g1kE981z6ilN7HpCme" class="home-intro-actions"><button data-page-node-id="Vsezp4idbG4v7QKOHi3Ads" class="btn secondary" data-goto="data">查看数据与基线</button><button data-page-node-id="XSR1iRckygJZqItksIxoho" class="btn secondary" data-goto="experiment">设计实验流程</button></div></div></div>
+        <div data-page-node-id="HMT1FLCaTmg06dKJipK4B1" class="card home-intro">
+          <div data-page-node-id="VQZrf6ZiQPinH4nHA50BJ0" class="card-body">
+            <div data-page-node-id="qlp9NeaffusFFxOTexX6E4" class="card-title">一个可解释、可复现的通用决策研究平台</div>
+            <p data-page-node-id="n1bbdK0wAjeW8c4aOPUTM9" style="margin:10px 0 0;color:var(--muted);line-height:1.9">从真实数据出发，建立可回测的统计基线，连接多角色推理与人类校准。四步完成一次完整的人机协同决策实验。</p>
+            <div data-page-node-id="BlD1g1kE981z6ilN7HpCme" class="roadmap">
+              <div class="roadmap-step"><span class="step-no">01</span><b>准备数据</b><p>内置香港六口岸真实入境数据，也可导入自己的时间序列。</p><button data-page-node-id="Vsezp4idbG4v7QKOHi3Ads" class="btn secondary" data-goto="data">查看数据与基线</button></div>
+              <div class="roadmap-step"><span class="step-no">02</span><b>配置角色</b><p>选择趋势、事件、风险角色，或创建自己的 Prompt 角色。</p><button class="btn secondary" data-goto="roles">创建 AI 角色</button></div>
+              <div class="roadmap-step"><span class="step-no">03</span><b>协同分析</b><p>选择链式、平行、混合或人机混合模式，运行多角色推理。</p><button data-page-node-id="XSR1iRckygJZqItksIxoho" class="btn secondary" data-goto="overview">进入工作台</button></div>
+              <div class="roadmap-step"><span class="step-no">04</span><b>校准与报告</b><p>拖动滑杆完成人类校准，导出 JSON 或打印为 PDF 报告。</p><button class="btn secondary" data-goto="report">查看报告中心</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="card case-card">
+          <div class="card-head"><div><div class="card-title">一次真实实验的产出</div><div class="card-sub">罗湖口岸 · 预测起点 2026-12-03 · 未来 7 日</div></div><span class="pill">来自 47 个滚动回测起点</span></div>
+          <div class="card-body">
+            <div class="case-grid">
+              <div><span>统计底座</span><b>六模型加权融合</b></div>
+              <div><span>宏平均 MAPE</span><b>11.72%</b></div>
+              <div><span>协作模式</span><b>链式 / 平行 / 混合 / 人机混合</b></div>
+              <div><span>最终决策</span><b>人类校准后输出</b></div>
+            </div>
+            <svg class="case-spark" viewBox="0 0 600 90" preserveAspectRatio="none" aria-label="预测曲线示意">
+              <polyline points="0,62 50,58 100,66 150,52 200,47 250,55 300,40 350,36 400,44 450,30 500,26 550,34 600,22" fill="none" stroke="#2457d6" stroke-width="2"/>
+              <polyline points="600,22 640,18 680,26 720,14" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5 4"/>
+              <polyline points="600,22 640,21 680,29 720,19" fill="none" stroke="#0f9d8b" stroke-width="2"/>
+              <line x1="600" y1="6" x2="600" y2="84" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+            </svg>
+            <div class="case-caption">蓝：实际值　橙虚线：基线预测　绿：校准后预测（曲线为示意，指标来自历史回测）</div>
+          </div>
+        </div>
         <div data-page-node-id="IKk8CFtEkb1o05u3jrMhCa" class="card import-card"><div data-page-node-id="aHehBexucDcBKPkqZdg86E" class="card-head"><div data-page-node-id="aN7YC9ZXrkgYzCNShux0E8"><div data-page-node-id="SDI6yfFzkSgYb3Ft0mtUu9" class="card-title">导入你的数据 </div><div data-page-node-id="6OR5w7dsLllmqh5QIPvFvx" class="card-sub">支持通用时间序列：景区客流、零售销量、酒店入住、交通流量等。CSV 两列（日期、数值）即可接入同一套多角色协作与人类校准流程。</div></div><span data-page-node-id="GqLGWWYLgKRQeHGkp37nLt" class="pill">数据可扩展</span></div><div data-page-node-id="4mRTc9sk4qtCsfVLEBNDoK" class="card-body">
           <div data-page-node-id="6CAjtayEfLlsPGGy2g2SHn" class="import-grid">
             <div data-page-node-id="HYK7AcjrDUNFE3JZzwAi5B">
@@ -156,6 +216,14 @@ a.btn{display:inline-block;text-decoration:none;line-height:1.25}
           </div>
           <div data-page-node-id="HOVCNUfI6F97zCGnVlmRXb" class="task-bottom"><div data-page-node-id="f1GxusJriMHZEQHMgTyiRr" class="mode-tabs" id="modeTabs"><button data-page-node-id="GWezpYfV9pjPBmwXaaawLE" class="mode-tab active" data-mode="chain">链式决策</button><button data-page-node-id="E4nfg9dpQQlPRpa5cOQycT" class="mode-tab" data-mode="parallel">平行决策</button><button data-page-node-id="BUR8AFWoPy9qcmfqlAyscY" class="mode-tab" data-mode="hybrid">混合协作</button><button data-page-node-id="wRUpGl5S915fZNAJjRIURb" class="mode-tab" data-mode="human">人机混合</button></div><button data-page-node-id="SZzBYXr666tsjS5MBUUMVn" class="btn" id="runBtn">启动协作分析</button></div>
         </div></div>
+        <div class="run-process hidden" id="runProcess">
+          <span class="process-label">协作执行中</span>
+          <span class="process-step" data-step="0"><i></i>读取基线序列</span>
+          <span class="process-step" data-step="1"><i></i>外部事件检索</span>
+          <span class="process-step" data-step="2"><i></i>角色并行分析</span>
+          <span class="process-step" data-step="3"><i></i>融合角色建议</span>
+          <span class="process-step" data-step="4"><i></i>等待人类校准</span>
+        </div>
         <div data-page-node-id="oXfKSnoFX4mxEtv0lUwqqS" class="kpis">
           <div data-page-node-id="5YgJkWCaR28TbbZv8iehUT" class="card kpi"><div data-page-node-id="BMeC4CAiJratE2QoZJc2Jf" class="kpi-label">融合基线 · 7日预测合计</div><div data-page-node-id="bt3ywPuERUt4lmBYTdUueL" class="kpi-value" id="kpiBaseline">—</div><div data-page-node-id="A94EdC2DkFKwfat5E7MS8w" class="kpi-note" id="kpiBaselineNote">六模型加权融合 · Naive/SARIMA/Prophet/XGBoost/RF/LSTM</div></div>
           <div data-page-node-id="cJmCC0nbvajt3k9D0dGBl3" class="card kpi"><div data-page-node-id="YeZO4xvjWSp5xmZjLVwQRR" class="kpi-label" id="kpiActualLabel">近7日实际入境合计</div><div data-page-node-id="CluNAaGvvgRHE9bCdTKLuF" class="kpi-value" id="kpiActual">—</div><div data-page-node-id="Y5HUr9pMPEeDCGfOrQr5wh" class="kpi-note" id="kpiActualNote">近7日合计 · 官网数据</div></div>
@@ -296,13 +364,13 @@ a.btn{display:inline-block;text-decoration:none;line-height:1.25}
           <div data-page-node-id="cvFqwPFReFozjBk97WTgqe" class="graph-help">拖动节点调整位置 · 双击节点修改名称与类型 · 点击“连接节点”后依次点击起点和终点 · 选中节点后按 Delete 删除</div>
           <div data-page-node-id="xFfok5AVhH3suKSuerwykg" class="graph-canvas" id="graphCanvas">
             <svg data-page-node-id="6hFP1zzEvjJXqESqYloJ8V" class="graph-edges" id="graphEdges"></svg>
-            <div data-page-node-id="v4SRfx3U3HpejE7iV5Avjm" class="graph-empty" id="graphEmpty">点击“添加节点”开始设计</div>
+            <div data-page-node-id="v4SRfx3U3HpejE7iV5Avjm" class="graph-empty" id="graphEmpty">画布还没有节点<button class="btn secondary" id="graphEmptyAdd" style="margin-left:12px">快速添加节点</button></div>
           </div>
           <div data-page-node-id="STD3iENDibiHoG8ozK77Ry" class="graph-legend"><span data-page-node-id="QOFLtZpUK5Omw75HtfSS8h"><i data-page-node-id="pLx8ujyekcaQCOgCQPAsnP" class="legend-start"></i>输入</span><span data-page-node-id="GuFCVGykK1JHmrOpwMzPwe"><i data-page-node-id="vUzI9Rc09Cr8dnTHmMVc5x" class="legend-ai"></i>AI 角色</span><span data-page-node-id="SAhpGyJBd0ooUMoprJoihR"><i data-page-node-id="lAVUlN8G5M1hoOoIBQofR3" class="legend-human"></i>人类环节</span><span data-page-node-id="YC5PSCPlv45Pjs2IZFBhnc"><i data-page-node-id="3wmdUAQbCqEILwH5ittL5p" class="legend-output"></i>输出</span></div>
         </div>
                 <div id="runResultCard" data-page-node-id="runResultCard" class="card run-result-card">
           <div id="RunResultHead" data-page-node-id="RunResultHead" class="card-head"><div data-page-node-id="RunResultHeadWrap"><div id="RunResultTitle" data-page-node-id="RunResultTitle" class="card-title">本次运行结果</div><div id="RunResultSub" data-page-node-id="RunResultSub" class="card-sub">每次点击「启动协作分析」都会在这里实时刷新，并写入下方历史记录</div></div><span id="RunResultTag" data-page-node-id="RunResultTag" class="tag">实时</span></div>
-          <div id="RunResultBody" data-page-node-id="RunResultBody" class="card-body"><div id="runResultPanel" data-page-node-id="runResultPanel" class="run-panel"><div class="empty-state">尚无运行记录。点击上方「启动协作分析」后，本面板会显示本次实验的实时结果。</div></div></div>
+          <div id="RunResultBody" data-page-node-id="RunResultBody" class="card-body"><div id="runResultPanel" data-page-node-id="runResultPanel" class="run-panel"><div class="empty-state-v2"><span class="empty-icon">◇</span><b>还没有运行记录</b><p>这里会显示本次协作分析的结果、角色建议，以及相对基线的变化。</p><button class="btn" data-goto="overview">去工作台启动分析</button></div></div></div>
         </div>
 <div data-page-node-id="MthZTfCw5tDAW3n2gZ4kbC" class="grid-2 experiment-grid">
           <div data-page-node-id="otiiUGSitAnJ09nD2UkClF" class="card"><div data-page-node-id="QxYwzAW5YMo2TEUkU0O20T" class="card-head"><div data-page-node-id="pmDCsNQdl7ujiEqOeeBt0w"><div data-page-node-id="JNY7LHSzq5ZCsNveQ0teCz" class="card-title">实验组与观察指标</div><div data-page-node-id="sHIEbkNvoL7XnypqnvSZzp" class="card-sub">统一使用 MAPE 作为预测误差指标，越低越好</div></div></div><div data-page-node-id="PcQzX2uxClnYc3yRUEpTGh" class="table-wrap"><table data-page-node-id="qAp3wIaI4HpwVaZuXnLGaS"><thead data-page-node-id="sIUyqgN7tTIFtoS98MzPRU"><tr data-page-node-id="VYwE4ztCjW36z4lCc8Kpw4"><th data-page-node-id="zVDUVJy2buOEP48GRlw665">实验组</th><th data-page-node-id="M9BHkbIuvJNuQFH6hxr5jJ">协作流程</th><th data-page-node-id="kiV0u7eMqLyEUJIVsDSasy">人类参与</th><th data-page-node-id="61YtveRf4bRSBLxyr7Vu8B">主要观察指标</th></tr></thead><tbody data-page-node-id="gNQhu8aQAQPHZ0xWBB4ZpQ">
@@ -324,7 +392,7 @@ a.btn{display:inline-block;text-decoration:none;line-height:1.25}
         </div>
         <div id="runHistoryCard" data-page-node-id="runHistoryCard" class="card" style="margin-top:18px">
           <div id="RunHistoryHead" data-page-node-id="RunHistoryHead" class="card-head"><div data-page-node-id="RunHistoryHeadWrap"><div id="RunHistoryTitle" data-page-node-id="RunHistoryTitle" class="card-title">历史运行记录</div><div id="RunHistorySub" data-page-node-id="RunHistorySub" class="card-sub">每次运行的基线、校准结果与角色调整；换口径 / 换口岸 / 换起点后再运行可对比差异</div></div><span id="RunHistoryTag" data-page-node-id="RunHistoryTag" class="tag">最多 60 条</span></div>
-          <div id="RunHistoryBody" data-page-node-id="RunHistoryBody" class="card-body"><div id="runHistoryTable" data-page-node-id="runHistoryTable" class="table-wrap"><div class="empty-state">暂无历史运行记录。</div></div></div>
+          <div id="RunHistoryBody" data-page-node-id="RunHistoryBody" class="card-body"><div id="runHistoryTable" data-page-node-id="runHistoryTable" class="table-wrap"><div class="empty-state-v2"><span class="empty-icon">▤</span><b>历史记录为空</b><p>每次运行都会自动归档，方便你换口岸、换模式后对比差异。</p><button class="btn secondary" data-goto="overview">去运行第一次分析</button></div></div></div>
         </div>
       </section>
 
@@ -974,7 +1042,7 @@ function lastRun(){loadRunLog();return runLog.length?runLog[runLog.length-1]:nul
 function renderRunPanel(){
   const box=$('runResultPanel');if(!box)return;
   const r=lastRun();
-  if(!r){box.innerHTML='<div class="empty-state">尚无运行记录。点击上方「启动协作分析」后，本面板会显示本次实验的实时结果。</div>';return}
+  if(!r){box.innerHTML='<div class="empty-state-v2"><span class="empty-icon">◇</span><b>还没有运行记录</b><p>这里会显示本次协作分析的结果、角色建议，以及相对基线的变化。</p><button class="btn" data-goto="overview">去工作台启动分析</button></div>';return}
   const roles=(r.roles||[]).map(x=>`<div class="run-role"><span class="rr-name">${escapeHtml(x.name)}</span><span class="rr-adj ${x.adjustment>=0?'up':'down'}">${x.adjustment>=0?'+':''}${(+x.adjustment).toFixed(1)}%</span><span class="rr-model">${escapeHtml(x.model||'')}</span><div class="rr-reason">${escapeHtml(String(x.reason||''))}</div></div>`).join('');
   const dly=(r.daily||[]).map((d,i)=>`<td>${d==null?'—':(d>=0?'+':'')+(+d).toFixed(1)+'%'}</td>`).join('');
   box.innerHTML=`
@@ -999,7 +1067,7 @@ function renderRunPanel(){
 function renderRunHistory(){
   const box=$('runHistoryTable');if(!box)return;
   loadRunLog();
-  if(!runLog.length){box.innerHTML='<div class="empty-state">暂无历史运行记录。</div>';return}
+  if(!runLog.length){box.innerHTML='<div class="empty-state-v2"><span class="empty-icon">▤</span><b>历史记录为空</b><p>每次运行都会自动归档，方便你换口岸、换模式后对比差异。</p><button class="btn secondary" data-goto="overview">去运行第一次分析</button></div>';return}
   box.innerHTML=`<table class="data-table"><thead><tr><th>#</th><th>时间</th><th>口岸</th><th>起点</th><th>模式</th><th>基线</th><th>校准后</th><th>相对基线</th><th>AI 来源</th></tr></thead><tbody>${
     runLog.slice().reverse().map(r=>`<tr><td>#${r.seq}</td><td>${escapeHtml(r.time)}</td><td>${escapeHtml(r.portLabel||r.port)}</td><td>${escapeHtml(r.origin)}</td><td>${escapeHtml(r.modeName||r.mode)}</td><td>${fmt(r.baseline)}</td><td>${fmt(r.calibrated)}</td><td class="${r.diff>=0?'rr-up':'rr-down'}">${r.diff>=0?'+':''}${r.diff.toFixed(2)}%</td><td>${escapeHtml(String(r.aiSource||'').slice(0,26))}</td></tr>`).join('')}</tbody></table>`;
 }
@@ -1291,7 +1359,7 @@ function updatePromptPreview(){const name=$('customRoleName').value.trim()||'（
 function addCustomRole(){const name=$('customRoleName').value.trim(),duty=$('customRoleDuty').value.trim();if(!name||!duty){toast('请填写角色名称和需要提供的内容');return}if(customRoles.length>=6){toast('原型最多支持 6 个自定义角色');return}if(customRoles.some(r=>r.name===name)){toast('已有同名角色，请换一个名称');return}const role={id:'custom_'+Date.now(),name,duty,prompt:rolePrompt({name,duty})};customRoles.push(role);try{localStorage.setItem('tourismcast_custom_roles',JSON.stringify(customRoles))}catch(e){}renderCustomRoles();$('customRoleName').value='';$('customRoleDuty').value='';$('rolePreset').value='';updatePromptPreview();toast('角色已创建，将参与下一次协作分析')}
 function removeCustomRole(id){customRoles=customRoles.filter(r=>r.id!==id);try{localStorage.setItem('tourismcast_custom_roles',JSON.stringify(customRoles))}catch(e){}renderCustomRoles();toast('角色已移除')}
 function renderCustomRoles(){$('customRoleList').innerHTML=customRoles.length?customRoles.map(r=>`<div class="custom-role-item"><b>${escapeHtml(r.name)}</b><p>${escapeHtml(r.duty)}</p><button class="btn secondary" style="padding:6px 10px" data-remove-role="${escapeHtml(r.id)}">移除</button></div>`).join(''):'<div class="empty-state">还没有自定义角色，可从左侧预设开始。</div>';document.querySelectorAll('[data-remove-role]').forEach(b=>b.onclick=()=>removeCustomRole(b.dataset.removeRole));if(!roleData.custom)renderCustomOutputs([])}
-function renderCustomOutputs(results){const box=$('customRoleOutputs');if(!box)return;if(!results||!results.length){box.innerHTML='<div class="empty-state" style="grid-column:1/-1">暂无自定义角色结果。创建角色后，回到预测工作台运行分析。</div>';return}box.innerHTML=results.map(r=>`<div class="custom-output"><h4>${escapeHtml(r.name)}</h4><p>${escapeHtml(r.reason)}</p><span class="adjust">建议调整 ${r.adjustment>=0?'+':''}${r.adjustment.toFixed(1)}%</span></div>`).join('')}
+function renderCustomOutputs(results){const box=$('customRoleOutputs');if(!box)return;if(!results||!results.length){box.innerHTML='<div class="empty-state-v2" style="grid-column:1/-1"><span class="empty-icon">◇</span><b>还没有自定义角色结果</b><p>先创建一个角色，再到预测工作台运行分析，结果会自动归档到这里。</p><button class="btn secondary" data-goto="roles" data-scroll="roleBuilder">创建我的 AI 角色</button></div>';return}box.innerHTML=results.map(r=>`<div class="custom-output"><h4>${escapeHtml(r.name)}</h4><p>${escapeHtml(r.reason)}</p><span class="adjust">建议调整 ${r.adjustment>=0?'+':''}${r.adjustment.toFixed(1)}%</span></div>`).join('')}
 function saveDecision(){const reason=$('humanReason').value.trim();if(!reason){toast('请先填写人类调整理由');return}$('humanReviewCount').value=(+$('humanReviewCount').value||0)+1;$('decisionLog').innerHTML=`已保存：${new Date().toLocaleString('zh-CN')}<br>最终预测：${$('finalValue').textContent}<br>人类复核次数：${$('humanReviewCount').value}<br>理由：${escapeHtml(reason)}`;markGraphChanged();toast('人类决策已保存，复核次数 +1');archiveReport('decision')}
 function resetDecision(){$('trendAdj').value=2;$('eventAdj').value=4.5;$('riskAdj').value=-2.5;$('trendWeight').value=50;$('eventWeight').value=30;$('riskWeight').value=20;$('humanReason').value='';$('decisionLog').textContent='尚未保存决策记录。';updateCalibration()}
 /* ===== 自然语言校准：AI 把校准意见解析为滑杆参数 ===== */
@@ -1609,6 +1677,68 @@ function initMePage(){
   const wsToggle=$('webSearchToggle');if(wsToggle){wsToggle.onchange=()=>{const hint=$('webSearchHint');if(wsToggle.checked&&!getQianfan().key){toast('请先在「我的 → 联网搜索（百度千帆）」填写 API Key');wsToggle.checked=false;if(hint)hint.textContent='需先在「我的 → 联网搜索（百度千帆）」配置 API Key';return}if(hint)hint.textContent=wsToggle.checked?'已开启：运行分析前自动联网检索并注入事件框':'已关闭：仅使用历史数据与手动填写的事件信息'}}
 }
 init();
+
+/* ===== 交互过程反馈增强 ===== */
+(function(){
+  const labels=['读取基线序列','外部事件检索','角色并行分析','融合角色建议','等待人类校准'];
+  const box=document.getElementById('runProcess');
+  let timers=[];
+  function mark(i,state){
+    const el=box&&box.querySelector('[data-step="'+i+'"]');
+    if(!el)return;
+    el.classList.remove('active','done');
+    if(state)el.classList.add(state);
+  }
+  function startProcess(){
+    if(!box)return;
+    box.classList.remove('hidden');
+    for(let i=0;i<labels.length;i++)mark(i,'');
+    timers.forEach(clearTimeout);timers=[];
+    for(let i=0;i<labels.length;i++){
+      timers.push(setTimeout(function(){
+        for(let j=0;j<i;j++)mark(j,'done');
+        mark(i,'active');
+      },i*420));
+    }
+  }
+  function finishProcess(){
+    timers.forEach(clearTimeout);timers=[];
+    for(let i=0;i<labels.length;i++)mark(i,'done');
+    setTimeout(function(){if(box)box.classList.add('hidden')},1400);
+  }
+  const btn=document.getElementById('runBtn');
+  if(btn&&typeof btn.onclick==='function'){
+    const original=btn.onclick;
+    btn.onclick=async function(){
+      startProcess();
+      const started=Date.now();
+      try{return await original.apply(this,arguments)}
+      finally{
+        const rest=Math.max(0,2200-(Date.now()-started));
+        setTimeout(finishProcess,rest);
+      }
+    };
+  }
+  document.addEventListener('click',function(e){
+    const host=e.target&&e.target.closest&&e.target.closest('.empty-state-v2');
+    const go=host&&e.target.closest('[data-goto]');
+    if(go&&go.dataset.goto&&typeof switchSection==='function')switchSection(go.dataset.goto);
+    const scrollHost=e.target&&e.target.closest&&e.target.closest('[data-scroll="roleBuilder"]');
+    if(scrollHost){
+      const input=document.getElementById('customRoleName');
+      const card=input&&input.closest('.card');
+      const target=card||input;
+      if(target){
+        target.scrollIntoView({behavior:'smooth',block:'center'});
+        if(input)setTimeout(function(){try{input.focus({preventScroll:true})}catch(_){input.focus()}},380);
+      }
+    }
+    if(e.target&&e.target.id==='graphEmptyAdd'){
+      const add=document.getElementById('graphAdd');
+      if(add)add.click();
+    }
+  });
+})();
 </script>
 
 
